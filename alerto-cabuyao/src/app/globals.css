@@ -15,17 +15,9 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Leaflet, matched to the zinc palette */
+/* Leaflet controls matched to the zinc palette. Map tiles stay light for daytime use. */
 .leaflet-container {
-  background: #09090b;
   font-family: inherit;
-}
-.leaflet-control-attribution {
-  background: rgba(9, 9, 10, 0.8) !important;
-  color: #a1a1aa !important;
-}
-.leaflet-control-attribution a {
-  color: #d4d4d8 !important;
 }
 .leaflet-bar a {
   background: #18181b;
@@ -43,4 +35,16 @@ body {
 }
 .leaflet-control-layers-expanded {
   padding: 8px 10px;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #18181b;
+  color: #fafafa;
+  border: 1px solid #27272a;
+}
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+.leaflet-container a.leaflet-popup-close-button {
+  color: #a1a1aa;
 }

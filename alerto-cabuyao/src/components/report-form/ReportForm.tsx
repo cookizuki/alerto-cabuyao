@@ -16,6 +16,7 @@ import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { LocationPickerClient } from '@/components/map/LocationPickerClient';
 import { CameraCapture } from './CameraCapture';
 import { DuplicateWarning, type NearbyDuplicate } from './DuplicateWarning';
+import Link from 'next/link';
 
 const inputClass =
   'w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-base text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none';
@@ -199,6 +200,12 @@ export function ReportForm({ userId, barangays }: Props) {
             verify it on site, then the city engineering office schedules a crew.
           </p>
         </div>
+        <Link
+          href={`/reports/${ticketCode}`}
+          className="flex h-12 w-full items-center justify-center rounded-lg border border-zinc-700 text-base text-zinc-100 transition hover:border-zinc-500"
+        >
+          View this ticket
+        </Link>
         <button
           type="button"
           onClick={startAnother}

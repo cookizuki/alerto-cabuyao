@@ -9,6 +9,17 @@ const ROLE_LABEL: Record<Role, string> = {
   admin: 'Admin',
 };
 
+function navFor(role: Role): { href: string; label: string }[] {
+  const links = [
+    { href: '/report/new', label: 'Report' },
+    { href: '/my-reports', label: 'My reports' },
+    { href: '/map', label: 'Live map' },
+  ];
+  if (role === 'responder' || role === 'admin') links.push({ href: '/responder', label: 'Field queue' });
+  if (role === 'admin') links.push({ href: '/admin', label: 'Dispatch' });
+  return links;
+}
+
 export function AppHeader({ fullName, role }: { fullName: string; role: Role }) {
   return (
     <header className="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
@@ -34,6 +45,20 @@ export function AppHeader({ fullName, role }: { fullName: string; role: Role }) 
           </form>
         </div>
       </div>
+      <nav
+        aria-label="Main"
+        className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2"
+      >
+        {navFor(role).map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className="flex h-10 shrink-0 items-center rounded-lg px-3 text-sm text-zinc-400 transition hover:text-zinc-100"
+          >
+            {l.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }
