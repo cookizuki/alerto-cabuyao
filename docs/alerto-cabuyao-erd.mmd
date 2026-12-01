@@ -1,0 +1,86 @@
+erDiagram
+    AUTH_USERS ||--|| PROFILES : "provisions (trigger)"
+    BARANGAYS ||--o{ PROFILES : "covers (responders)"
+    BARANGAYS ||--o{ HAZARD_REPORTS : "contains"
+    PROFILES ||--o{ HAZARD_REPORTS : "files"
+    HAZARD_REPORTS ||--o{ REPORT_STATUS_LOGS : "has timeline"
+    PROFILES ||--o{ REPORT_STATUS_LOGS : "changes status"
+    HAZARD_REPORTS ||--o{ DUPLICATE_LINKS : "is primary of"
+    HAZARD_REPORTS ||--o| DUPLICATE_LINKS : "is duplicate in"
+    PROFILES ||--o{ DUPLICATE_LINKS : "merges"
+    HAZARD_REPORTS }o--o| HAZARD_REPORTS : "duplicate_of"
+
+    AUTH_USERS {
+        uuid id PK "Supabase Auth"
+        text email
+    }
+
+    PROFILES {
+        uuid id PK, FK "auth.users.id"
+        text full_name
+        user_role role "citizen, responder, admin"
+        smallint barangay_id FK "responder coverage, NULL = city-wide"
+        text phone "PH mobile format"
+        boolean is_active
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    BARANGAYS {
+        smallint id PK
+        text name UK
+        text slug UK
+        geography_point center "SRID 4326"
+        geography_multipolygon boundary "optional"
+        timestamptz created_at
+    }
+
+    HAZARD_REPORTS {
+        uuid id PK
+        text ticket_code UK "ALC-2026-000001"
+        uuid reporter_id FK
+        smallint barangay_id FK
+        hazard_category category
+        urgency_level urgency "Low to Critical"
+        report_status status "4-stage pipeline plus Duplicate"
+        text title
+        text description
+        text landmark
+        geography_point location "SRID 4326, GIST indexed"
+        double latitude "generated"
+        double longitude "generated"
+        numeric gps_accuracy_m
+        text before_photo_url "storage path, NOT NULL"
+        text after_photo_url "required when Resolved"
+        text assigned_crew "required from Crew Dispatched"
+        text resolution_notes
+        uuid duplicate_of FK "self reference"
+        uuid verified_by FK
+        timestamptz verified_at
+        uuid dispatched_by FK
+        timestamptz dispatched_at
+        uuid resolved_by FK
+        timestamptz resolved_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    REPORT_STATUS_LOGS {
+        bigint id PK
+        uuid report_id FK
+        report_status from_status "NULL on creation"
+        report_status to_status
+        uuid changed_by FK
+        text note
+        timestamptz created_at
+    }
+
+    DUPLICATE_LINKS {
+        bigint id PK
+        uuid primary_report_id FK
+        uuid duplicate_report_id FK, UK "one primary per duplicate"
+        uuid linked_by FK
+        numeric distance_m
+        text note
+        timestamptz created_at
+    }
