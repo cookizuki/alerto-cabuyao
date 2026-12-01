@@ -4,7 +4,6 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import imageCompression from 'browser-image-compression';
 import { createClient } from '@/lib/supabase/client';
 
-const BUCKET = 'hazard-before-photos';
 const MAX_ATTEMPTS = 3;
 
 export type UploadPhase = 'idle' | 'compressing' | 'uploading' | 'done';
@@ -13,23 +12,24 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const MAX_UPLOAD_ATTEMPTS = MAX_ATTEMPTS;
 
-export function usePhotoUpload() {
+// bucket: 'hazard-before-photos' for citizens (folder = user id),
+//         'hazard-after-photos' for admins (folder = report id).
+export function usePhotoUpload(bucket: string = 'hazard-before-photos') {
   const supabase = useMemo(() => createClient(), []);
   const [phase, setPhase] = useState<UploadPhase>('idle');
   const [attempt, setAttempt] = useState(0);
   const uploaded = useRef<{ file: File; path: string } | null>(null);
 
   // Returns the storage path. If this exact file was already uploaded
-  // (for example the report insert failed afterwards), it is not uploaded twice.
+  // (for example the database update failed afterwards), it is not uploaded twice.
   const upload = useCallback(
-    async (file: File, userId: string): Promise<string> => {
+    async (file: File, folder: string): Promise<string> => {
       if (uploaded.current?.file === file) return uploaded.current.path;
 
       if (uploaded.current) {
-        // The user retook the photo. Remove the earlier unused upload, best effort.
         const old = uploaded.current.path;
         uploaded.current = null;
-        void supabase.storage.from(BUCKET).remove([old]);
+        void supabase.storage.from(bucket).remove([old]);
       }
 
       let compressed: File;
@@ -47,13 +47,13 @@ export function usePhotoUpload() {
         throw new Error('Could not process that photo. Retake it and try again.');
       }
 
-      const path = `${userId}/${crypto.randomUUID()}.jpg`;
+      const path = `${folder}/${crypto.randomUUID()}.jpg`;
       setPhase('uploading');
 
       for (let i = 0; i < MAX_ATTEMPTS; i++) {
         setAttempt(i + 1);
         const { error } = await supabase.storage
-          .from(BUCKET)
+          .from(bucket)
           .upload(path, compressed, { contentType: 'image/jpeg', upsert: false });
 
         // "already exists" means an earlier attempt landed even though the response was lost.
@@ -67,10 +67,10 @@ export function usePhotoUpload() {
 
       setPhase('idle');
       throw new Error(
-        'The photo did not upload. Check your signal, then tap Submit to try again. Your answers are kept.'
+        'The photo did not upload. Check the signal, then try again. Your answers are kept.'
       );
     },
-    [supabase]
+    [supabase, bucket]
   );
 
   const reset = useCallback(() => {

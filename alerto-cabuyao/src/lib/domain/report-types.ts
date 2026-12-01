@@ -35,7 +35,9 @@ export const DEFAULT_FILTERS: ReportFilters = {
   status: 'open',
 };
 
-export function applyFilters(reports: MapReport[], f: ReportFilters): MapReport[] {
+type Filterable = Pick<MapReport, 'status' | 'barangay_id' | 'category' | 'urgency'>;
+
+export function applyFilters<T extends Filterable>(reports: T[], f: ReportFilters): T[] {
   return reports.filter((r) => {
     if (r.status === 'Duplicate / Closed' && f.status !== 'Duplicate / Closed') return false;
     if (f.barangay !== 'all' && String(r.barangay_id) !== f.barangay) return false;

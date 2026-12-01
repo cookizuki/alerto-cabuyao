@@ -16,7 +16,11 @@ function navFor(role: Role): { href: string; label: string }[] {
     { href: '/map', label: 'Live map' },
   ];
   if (role === 'responder' || role === 'admin') links.push({ href: '/responder', label: 'Field queue' });
-  if (role === 'admin') links.push({ href: '/admin', label: 'Dispatch' });
+  if (role === 'admin') {
+    links.push({ href: '/admin', label: 'Overview' });
+    links.push({ href: '/admin/dispatch', label: 'Dispatch' });
+    links.push({ href: '/admin/users', label: 'Users' });
+  }
   return links;
 }
 
@@ -45,10 +49,7 @@ export function AppHeader({ fullName, role }: { fullName: string; role: Role }) 
           </form>
         </div>
       </div>
-      <nav
-        aria-label="Main"
-        className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2"
-      >
+      <nav aria-label="Main" className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2">
         {navFor(role).map((l) => (
           <Link
             key={l.href}

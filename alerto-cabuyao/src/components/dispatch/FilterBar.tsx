@@ -12,11 +12,15 @@ type Props = {
   value: ReportFilters;
   onChange: (next: ReportFilters) => void;
   barangays: { id: number; name: string }[];
+  // Queues only hold open tickets, so hide the Resolved choices there.
+  openOnly?: boolean;
 };
 
-export function FilterBar({ value, onChange, barangays }: Props) {
+export function FilterBar({ value, onChange, barangays, openOnly = false }: Props) {
   const set = (key: keyof ReportFilters) => (e: React.ChangeEvent<HTMLSelectElement>) =>
     onChange({ ...value, [key]: e.target.value });
+
+  const statuses = openOnly ? PIPELINE.filter((s) => s !== 'Resolved') : PIPELINE;
 
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -60,8 +64,8 @@ export function FilterBar({ value, onChange, barangays }: Props) {
         <span className="text-xs text-zinc-500">Status</span>
         <select value={value.status} onChange={set('status')} className={selectClass}>
           <option value="open">All open</option>
-          <option value="all">Open and resolved</option>
-          {PIPELINE.map((s) => (
+          {!openOnly && <option value="all">Open and resolved</option>}
+          {statuses.map((s) => (
             <option key={s} value={s}>
               {s}
             </option>
