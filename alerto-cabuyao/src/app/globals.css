@@ -35,6 +35,12 @@ body {
 .leaflet-bar a:hover {
   background: #27272a;
 }
-.leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) grayscale(1) brightness(0.8) contrast(1.1);
+.leaflet-control-layers {
+  background: #18181b;
+  color: #fafafa;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+}
+.leaflet-control-layers-expanded {
+  padding: 8px 10px;
 }

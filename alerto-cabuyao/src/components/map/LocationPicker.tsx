@@ -3,7 +3,7 @@
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useEffect, useMemo } from 'react';
-import { Circle, MapContainer, Marker, TileLayer, useMap, useMapEvents } from 'react-leaflet';
+import { Circle, LayersControl, MapContainer, Marker, TileLayer, useMap, useMapEvents } from 'react-leaflet';
 import { CABUYAO_BOUNDS, CABUYAO_CENTER } from '@/lib/utils/geo';
 
 type Position = { lat: number; lng: number };
@@ -62,11 +62,22 @@ export default function LocationPicker({ position, accuracy, onChange }: Props) 
       maxBoundsViscosity={1}
       className="h-72 w-full rounded-lg border border-zinc-800"
     >
-      <TileLayer
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        maxZoom={19}
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      />
+      <LayersControl position="topright">
+        <LayersControl.BaseLayer checked name="Map">
+          <TileLayer
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            maxZoom={19}
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          />
+        </LayersControl.BaseLayer>
+        <LayersControl.BaseLayer name="Satellite">
+          <TileLayer
+            url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+            maxZoom={19}
+            attribution="Tiles &copy; Esri, Maxar, Earthstar Geographics"
+          />
+        </LayersControl.BaseLayer>
+      </LayersControl>
       <ClickToPlace onChange={onChange} />
       <KeepPinInView position={position} />
       {position && (
