@@ -77,7 +77,7 @@ export function ReportForm({ userId, barangays }: Props) {
   }, [locate]);
 
   useEffect(() => {
-    if (geo.status === 'ready' && geo.lat != null && geo.lng != null) {
+    if (geo.status === 'ready' && geo.lat != null && geo.lng != null && (geo.accuracy ?? 0) <= 1000) {
       barangayTouched.current = false;
       setValue('latitude', geo.lat, { shouldValidate: true });
       setValue('longitude', geo.lng, { shouldValidate: true });
@@ -250,6 +250,8 @@ export function ReportForm({ userId, barangays }: Props) {
           {geo.status === 'timeout' &&
             'Getting a location took too long. Try again, or tap the map to place the pin.'}
           {geo.status === 'idle' && 'Tap the map to place the pin.'}
+          {geo.status === 'ready' && (geo.accuracy ?? 0) > 1000 &&
+            'Your device only gave a rough location. Tap the map to place the pin.'}
           {accuracy != null && accuracy <= 50 && `GPS accurate to about ${accuracy} m. Drag the pin if it is off.`}
           {accuracy != null && accuracy > 50 &&
             `GPS is only accurate to about ${accuracy} m here. Drag the pin onto the exact spot.`}
