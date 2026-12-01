@@ -1,0 +1,91 @@
+'use client';
+
+import 'leaflet/dist/leaflet.css';
+import L from 'leaflet';
+import { useEffect, useMemo } from 'react';
+import { Circle, MapContainer, Marker, TileLayer, useMap, useMapEvents } from 'react-leaflet';
+import { CABUYAO_BOUNDS, CABUYAO_CENTER } from '@/lib/utils/geo';
+
+type Position = { lat: number; lng: number };
+
+type Props = {
+  position: Position | null;
+  accuracy: number | null;
+  onChange: (lat: number, lng: number) => void;
+};
+
+const pinIcon = L.divIcon({
+  className: '',
+  html: '<div style="width:22px;height:22px;border-radius:9999px;background:#fafafa;border:3px solid #09090b;box-shadow:0 0 0 2px #fafafa"></div>',
+  iconSize: [22, 22],
+  iconAnchor: [11, 11],
+});
+
+function ClickToPlace({ onChange }: { onChange: Props['onChange'] }) {
+  useMapEvents({
+    click(e) {
+      onChange(e.latlng.lat, e.latlng.lng);
+    },
+  });
+  return null;
+}
+
+function KeepPinInView({ position }: { position: Position | null }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!position) return;
+    const target = L.latLng(position.lat, position.lng);
+    if (!map.getBounds().contains(target) || map.getZoom() < 16) {
+      map.setView(target, Math.max(map.getZoom(), 17), { animate: true });
+    }
+  }, [map, position]);
+  return null;
+}
+
+export default function LocationPicker({ position, accuracy, onChange }: Props) {
+  const markerHandlers = useMemo(
+    () => ({
+      dragend(e: L.LeafletEvent) {
+        const ll = (e.target as L.Marker).getLatLng();
+        onChange(ll.lat, ll.lng);
+      },
+    }),
+    [onChange]
+  );
+
+  return (
+    <MapContainer
+      center={[CABUYAO_CENTER.lat, CABUYAO_CENTER.lng]}
+      zoom={14}
+      minZoom={12}
+      maxBounds={CABUYAO_BOUNDS}
+      maxBoundsViscosity={1}
+      className="h-72 w-full rounded-lg border border-zinc-800"
+    >
+      <TileLayer
+        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+        subdomains="abcd"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      />
+      <ClickToPlace onChange={onChange} />
+      <KeepPinInView position={position} />
+      {position && (
+        <>
+          {accuracy != null && accuracy > 0 && (
+            <Circle
+              center={[position.lat, position.lng]}
+              radius={accuracy}
+              pathOptions={{ color: '#a1a1aa', weight: 1, fillColor: '#a1a1aa', fillOpacity: 0.12 }}
+            />
+          )}
+          <Marker
+            position={[position.lat, position.lng]}
+            icon={pinIcon}
+            draggable
+            eventHandlers={markerHandlers}
+          />
+        </>
+      )}
+    </MapContainer>
+  );
+}

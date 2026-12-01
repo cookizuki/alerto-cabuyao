@@ -14,3 +14,24 @@ body {
   color: #fafafa;
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+/* Leaflet, matched to the zinc palette */
+.leaflet-container {
+  background: #09090b;
+  font-family: inherit;
+}
+.leaflet-control-attribution {
+  background: rgba(9, 9, 10, 0.8) !important;
+  color: #a1a1aa !important;
+}
+.leaflet-control-attribution a {
+  color: #d4d4d8 !important;
+}
+.leaflet-bar a {
+  background: #18181b;
+  color: #fafafa;
+  border-bottom-color: #27272a;
+}
+.leaflet-bar a:hover {
+  background: #27272a;
+}
