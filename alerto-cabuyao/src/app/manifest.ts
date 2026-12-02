@@ -1,24 +1,17 @@
-import type { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'ALERTO-CABUYAO',
-    short_name: 'ALERTO',
-    description:
-      'Report damaged public property and community hazards in the City of Cabuyao and follow the repair.',
-    start_url: '/',
-    display: 'standalone',
-    orientation: 'portrait',
-    background_color: '#09090b',
-    theme_color: '#09090b',
+    name: "Alerto-Cabuyao",
+    short_name: "Alerto",
+    description: "Community hazard reporting for the City of Cabuyao.",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#F8FAFC",
+    theme_color: "#D31135",
     icons: [
-      { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-      { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-    ],
-    shortcuts: [
-      { name: 'Report a hazard', url: '/report/new' },
-      { name: 'Live map', url: '/map' },
+      { src: "/assets/favicons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { src: "/assets/favicons/icon-512x512.png", sizes: "512x512", type: "image/png" },
     ],
   };
 }

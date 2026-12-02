@@ -1,32 +1,57 @@
-import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
-import { EmergencyBanner } from '@/components/layout/EmergencyBanner';
-import { ServiceWorkerRegister } from '@/components/layout/ServiceWorkerRegister';
-import './globals.css';
-
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
-const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import "@fontsource-variable/inter";
+import "./globals.css";
+import { EmergencyBanner } from "@/components/layout/EmergencyBanner";
+import { Navbar } from "@/components/layout/Navbar";
+import { BottomNav } from "@/components/layout/BottomNav";
+import { ToastProvider } from "@/components/ui/Toast";
 
 export const metadata: Metadata = {
-  title: 'ALERTO-CABUYAO',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: {
+    default: "Alerto-Cabuyao",
+    template: "%s | Alerto-Cabuyao",
+  },
   description:
-    'Report damaged public property and community hazards in the City of Cabuyao, Laguna, and follow the repair.',
-  appleWebApp: { capable: true, title: 'ALERTO', statusBarStyle: 'black-translucent' },
+    "Report broken streetlights, open drainage, potholes and other community hazards in any of Cabuyao's 18 barangays, then follow the repair.",
+  applicationName: "Alerto-Cabuyao",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/assets/favicons/icon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/assets/favicons/icon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: "/assets/favicons/apple-touch-icon-180x180.png",
+  },
+  openGraph: {
+    title: "Alerto-Cabuyao",
+    description: "Community hazard reporting for the City of Cabuyao.",
+    images: ["/assets/banners/splash-banner-16x9.png"],
+  },
 };
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  themeColor: "#D31135",
+  width: "device-width",
   initialScale: 1,
-  themeColor: '#09090b',
+  viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} min-h-dvh antialiased`}>
-        <EmergencyBanner />
-        {children}
-        <ServiceWorkerRegister />
+    <html lang="en">
+      <body className="min-h-dvh">
+        <ToastProvider>
+          <div className="sticky top-0 z-40">
+            <EmergencyBanner />
+            <Navbar />
+          </div>
+          <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-5 md:px-6 md:pb-12 md:pt-8">
+            {children}
+          </main>
+          <BottomNav />
+        </ToastProvider>
       </body>
     </html>
   );

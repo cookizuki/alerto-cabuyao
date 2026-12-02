@@ -1,50 +1,77 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/*
+  Alerto-Cabuyao design tokens (light theme).
+  All brand and neutral colors live here as CSS variables so a dark theme
+  can be added later by redefining them under a `.dark` selector, with no
+  component changes.
+*/
+:root {
+  --ac-red: #d31135;
+  --ac-red-dark: #a80c29;
+  --ac-red-soft: #fff1f3;
+  --ac-red-border: #fecdd6;
+
+  --ac-surface: #ffffff;
+  --ac-canvas: #f8fafc;
+  --ac-subtle: #f1f5f9;
+  --ac-line: #e2e8f0;
+
+  --ac-ink: #0f172a;
+  --ac-muted: #64748b;
 }
 
-:root {
-  color-scheme: dark;
+@theme inline {
+  --color-crimson: var(--ac-red);
+  --color-crimson-dark: var(--ac-red-dark);
+  --color-crimson-soft: var(--ac-red-soft);
+  --color-crimson-border: var(--ac-red-border);
+
+  --color-surface: var(--ac-surface);
+  --color-canvas: var(--ac-canvas);
+  --color-subtle: var(--ac-subtle);
+  --color-line: var(--ac-line);
+
+  --color-ink: var(--ac-ink);
+  --color-muted: var(--ac-muted);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --shadow-card: 0 4px 20px -2px rgb(15 23 42 / 0.06),
+    0 2px 6px -1px rgb(211 17 53 / 0.04);
+}
+
+html {
+  background-color: var(--ac-canvas);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: #09090b;
-  color: #fafafa;
-  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: var(--ac-canvas);
+  color: var(--ac-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Leaflet controls matched to the zinc palette. Map tiles stay light for daytime use. */
-.leaflet-container {
-  font-family: inherit;
+:focus-visible {
+  outline: 2px solid var(--ac-red);
+  outline-offset: 2px;
 }
-.leaflet-bar a {
-  background: #18181b;
-  color: #fafafa;
-  border-bottom-color: #27272a;
+
+.scrollbar-none {
+  scrollbar-width: none;
 }
-.leaflet-bar a:hover {
-  background: #27272a;
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
-.leaflet-control-layers {
-  background: #18181b;
-  color: #fafafa;
-  border: 1px solid #27272a;
-  border-radius: 8px;
-}
-.leaflet-control-layers-expanded {
-  padding: 8px 10px;
-}
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-  background: #18181b;
-  color: #fafafa;
-  border: 1px solid #27272a;
-}
-.leaflet-popup-content {
-  margin: 12px 14px;
-}
-.leaflet-container a.leaflet-popup-close-button {
-  color: #a1a1aa;
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
