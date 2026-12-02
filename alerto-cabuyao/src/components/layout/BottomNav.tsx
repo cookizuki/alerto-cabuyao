@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 const TABS = [
   { href: "/", label: "Home", icon: House },
-  { href: "/report", label: "Report", icon: Plus },
+  { href: "/report/new", label: "Report", icon: Plus },
   { href: "/tracker", label: "Tracker", icon: ClipboardList },
   { href: "/hotlines", label: "Hotlines", icon: Phone },
 ];

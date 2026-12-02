@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -56,13 +56,13 @@ export function Navbar() {
             <LiveIndicator />
           </div>
           <div className="hidden md:block">
-            <ButtonLink href="/report">
+            <ButtonLink href="/report/new">
               <Plus aria-hidden className="size-4" />
               Submit report
             </ButtonLink>
           </div>
           <Link
-            href="/report"
+            href="/report/new"
             aria-label="Submit a report"
             className="flex size-11 items-center justify-center rounded-full bg-crimson-soft text-crimson transition-colors hover:bg-crimson-border/60 md:hidden"
           >

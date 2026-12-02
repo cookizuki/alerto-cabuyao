@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import type { CategoryId, HazardReport, ReportStatus, Urgency } from "@/lib/types";
@@ -175,7 +175,7 @@ export function HomeFeed({ initialReports }: { initialReports: readonly HazardRe
                   Clear filters
                 </Button>
               )}
-              <ButtonLink href="/report">File a report</ButtonLink>
+              <ButtonLink href="/report/new">File a report</ButtonLink>
             </div>
           </div>
         ) : (

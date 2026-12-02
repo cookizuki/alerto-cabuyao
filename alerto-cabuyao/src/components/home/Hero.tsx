@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 
 export function Hero() {
@@ -16,7 +16,7 @@ export function Hero() {
           follow the repair as it moves along.
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
-          <ButtonLink href="/report" variant="onCrimson" className="font-bold">
+          <ButtonLink href="/report/new" variant="onCrimson" className="font-bold">
             File a report now
           </ButtonLink>
           <ButtonLink href="/hotlines" variant="glass">
