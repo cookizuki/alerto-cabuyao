@@ -29,6 +29,12 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
       <div className="space-y-1.5">
         <label htmlFor="password" className="text-sm text-zinc-400">Password</label>
         <input id="password" name="password" type="password" autoComplete="current-password" required className={inputClass} />
+        <Link
+          href="/forgot-password"
+          className="inline-flex h-10 items-center text-sm text-zinc-400 underline underline-offset-4 hover:text-zinc-200"
+        >
+          Forgot your password?
+        </Link>
       </div>
 
       {state?.error && (

@@ -13,3 +13,10 @@ export function formatAge(hours: number): string {
   if (hours < 48) return `${Math.round(hours)} h old`;
   return `${Math.round(hours / 24)} days old`;
 }
+
+// Mean time to resolution and similar durations.
+export function formatDuration(hours: number | null): string {
+  if (hours == null) return 'No data yet';
+  if (hours < 48) return `${hours} h`;
+  return `${(hours / 24).toFixed(1)} days`;
+}

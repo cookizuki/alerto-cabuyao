@@ -23,6 +23,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           boundary?: unknown
           center: unknown
@@ -51,6 +52,7 @@ export type Database = {
           note: string | null
           primary_report_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           distance_m: number
@@ -137,6 +139,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           after_photo_url?: string | null
           assigned_crew?: string | null
@@ -151,9 +154,9 @@ export type Database = {
           gps_accuracy_m?: number | null
           id?: string
           landmark?: string | null
-          latitude?: number | null
+          latitude?: never
           location: unknown
-          longitude?: number | null
+          longitude?: never
           reporter_id?: string | null
           resolution_notes?: string | null
           resolved_at?: string | null
@@ -180,9 +183,9 @@ export type Database = {
           gps_accuracy_m?: number | null
           id?: string
           landmark?: string | null
-          latitude?: number | null
+          latitude?: never
           location?: unknown
-          longitude?: number | null
+          longitude?: never
           reporter_id?: string | null
           resolution_notes?: string | null
           resolved_at?: string | null
@@ -258,6 +261,7 @@ export type Database = {
           role: Database["public"]["Enums"]["user_role"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           barangay_id?: number | null
           created_at?: string
@@ -298,6 +302,7 @@ export type Database = {
           report_id: string
           to_status: Database["public"]["Enums"]["report_status"]
         }
+        ComputedFields: never
         Insert: {
           changed_by?: string | null
           created_at?: string
@@ -360,6 +365,7 @@ export type Database = {
           title: string | null
           urgency: Database["public"]["Enums"]["urgency_level"] | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "hazard_reports_barangay_id_fkey"
@@ -372,6 +378,38 @@ export type Database = {
       }
     }
     Functions: {
+      analytics_barangay_hotspots: {
+        Args: { p_from?: string; p_to?: string }
+        Returns: {
+          barangay_id: number
+          barangay_name: string
+          critical_reports: number
+          mttr_hours: number
+          open_reports: number
+          resolved_reports: number
+          total_reports: number
+        }[]
+      }
+      analytics_breakdown: {
+        Args: { p_from?: string; p_to?: string }
+        Returns: {
+          kind: string
+          label: string
+          total: number
+        }[]
+      }
+      analytics_kpis: {
+        Args: { p_from?: string; p_to?: string }
+        Returns: {
+          critical_open: number
+          duplicate_reports: number
+          median_hours: number
+          mttr_hours: number
+          open_reports: number
+          resolved_reports: number
+          total_reports: number
+        }[]
+      }
       can_manage_barangay: {
         Args: { target_barangay: number }
         Returns: boolean
@@ -397,7 +435,7 @@ export type Database = {
         }[]
       }
       current_user_role: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["user_role"]
       }
       detect_barangay: {
@@ -409,9 +447,9 @@ export type Database = {
           method: string
         }[]
       }
-      is_admin: { Args: never; Returns: boolean }
-      is_staff: { Args: never; Returns: boolean }
-      is_system_context: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_system_context: { Args: Record<PropertyKey, never>; Returns: boolean }
       link_duplicate: {
         Args: { duplicate_id: string; note?: string; primary_id: string }
         Returns: {

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>Offline | ALERTO-CABUYAO</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: #09090b; color: #fafafa;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { min-height: 100%; display: flex; flex-direction: column; justify-content: center;
+      gap: 16px; padding: 24px; max-width: 28rem; margin: 0 auto; }
+    p.tag { font-family: ui-monospace, monospace; font-size: 12px; letter-spacing: .15em;
+      color: #71717a; margin: 0; }
+    h1 { font-size: 24px; margin: 0; }
+    p { margin: 0; line-height: 1.5; color: #a1a1aa; }
+    p strong { color: #fafafa; }
+    button { height: 48px; border: 0; border-radius: 8px; background: #f4f4f5; color: #09090b;
+      font-size: 16px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="tag">ALERTO-CABUYAO</p>
+    <h1>You are offline</h1>
+    <p>Reports need a connection to send. Move to a spot with better signal, then try again.</p>
+    <p>Life-threatening emergency, fire, crime in progress, or medical emergency? Call <strong>911</strong> now.</p>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>

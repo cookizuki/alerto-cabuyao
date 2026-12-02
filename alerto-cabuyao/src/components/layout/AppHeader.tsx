@@ -19,6 +19,7 @@ function navFor(role: Role): { href: string; label: string }[] {
   if (role === 'admin') {
     links.push({ href: '/admin', label: 'Overview' });
     links.push({ href: '/admin/dispatch', label: 'Dispatch' });
+    links.push({ href: '/admin/analytics', label: 'Analytics' });
     links.push({ href: '/admin/users', label: 'Users' });
   }
   return links;
