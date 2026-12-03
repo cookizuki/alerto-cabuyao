@@ -1,5 +1,9 @@
+import type { Metadata } from 'next';
+import { AuthCard } from '@/components/auth/AuthCard';
 import { LoginForm } from '@/components/auth/LoginForm';
 import { safeNextPath } from '@/lib/auth/route-access';
+
+export const metadata: Metadata = { title: 'Sign in' };
 
 export default async function LoginPage({
   searchParams,
@@ -16,12 +20,8 @@ export default async function LoginPage({
         : undefined;
 
   return (
-    <div className="mx-auto max-w-sm space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold text-zinc-50">Sign in</h1>
-        <p className="text-sm text-zinc-500">Use the account you registered with.</p>
-      </div>
+    <AuthCard title="Sign in" subtitle="Use the account you registered with.">
       <LoginForm next={safeNextPath(next) ?? undefined} notice={notice} />
-    </div>
+    </AuthCard>
   );
 }

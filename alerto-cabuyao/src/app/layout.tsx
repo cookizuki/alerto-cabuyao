@@ -4,6 +4,7 @@ import "@fontsource-variable/inter";
 import "./globals.css";
 import { EmergencyBanner } from "@/components/layout/EmergencyBanner";
 import { Navbar } from "@/components/layout/Navbar";
+import { NavbarAuth } from "@/components/layout/NavbarAuth";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { ToastProvider } from "@/components/ui/Toast";
 
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ToastProvider>
           <div className="sticky top-0 z-40">
             <EmergencyBanner />
-            <Navbar />
+            <Navbar authSlot={<NavbarAuth />} />
           </div>
           <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-5 md:px-6 md:pb-12 md:pt-8">
             {children}

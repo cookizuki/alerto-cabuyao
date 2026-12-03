@@ -1,7 +1,5 @@
-import Link from 'next/link';
-import { LogOut } from 'lucide-react';
-import { signOut } from '@/actions/auth';
 import type { Role } from '@/lib/auth/route-access';
+import { RoleTabs } from './RoleTabs';
 
 const ROLE_LABEL: Record<Role, string> = {
   citizen: 'Citizen',
@@ -25,42 +23,23 @@ function navFor(role: Role): { href: string; label: string }[] {
   return links;
 }
 
+/**
+ * Account sub-bar shown under the main white navbar on signed-in pages.
+ * Sign out lives in the main navbar, so this only holds the role links
+ * and who is signed in.
+ */
 export function AppHeader({ fullName, role }: { fullName: string; role: Role }) {
   return (
-    <header className="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="font-mono text-sm tracking-widest text-zinc-100">
-          ALERTO-CABUYAO
-        </Link>
-        <div className="flex items-center gap-3">
-          <div className="text-right leading-tight">
-            <p className="max-w-[10rem] truncate text-sm text-zinc-100">{fullName}</p>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-              {ROLE_LABEL[role]}
-            </p>
-          </div>
-          <form action={signOut}>
-            <button
-              type="submit"
-              aria-label="Sign out"
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-800 text-zinc-300 transition hover:border-zinc-600 hover:text-zinc-100"
-            >
-              <LogOut className="h-4 w-4" />
-            </button>
-          </form>
-        </div>
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-line bg-surface p-2 shadow-card">
+      <div className="min-w-0 flex-1">
+        <RoleTabs links={navFor(role)} />
       </div>
-      <nav aria-label="Main" className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2">
-        {navFor(role).map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            className="flex h-10 shrink-0 items-center rounded-lg px-3 text-sm text-zinc-400 transition hover:text-zinc-100"
-          >
-            {l.label}
-          </Link>
-        ))}
-      </nav>
-    </header>
+      <div className="flex items-center gap-2 px-2">
+        <span className="max-w-[10rem] truncate text-sm font-semibold text-ink">{fullName}</span>
+        <span className="rounded-full bg-crimson-soft px-2.5 py-1 text-[11px] font-bold text-crimson">
+          {ROLE_LABEL[role]}
+        </span>
+      </div>
+    </div>
   );
 }

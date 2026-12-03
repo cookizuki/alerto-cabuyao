@@ -1,0 +1,483 @@
+﻿
+===== src\app\(public)\layout.tsx =====
+import Link from 'next/link';
+import { getSessionProfile } from '@/lib/auth/session';
+import { homeForRole } from '@/lib/auth/route-access';
+
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+  const session = await getSessionProfile();
+
+  return (
+    <>
+      <header className="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+          <Link href="/" className="font-mono text-sm tracking-widest text-zinc-100">
+            ALERTO-CABUYAO
+          </Link>
+          <nav className="flex items-center gap-1">
+            <Link
+              href="/map"
+              className="flex h-11 items-center rounded-lg px-3 text-sm text-zinc-300 transition hover:text-zinc-100"
+            >
+              Live map
+            </Link>
+            {session ? (
+              <Link
+                href={homeForRole(session.profile.role)}
+                className="flex h-11 items-center rounded-lg border border-zinc-700 px-4 text-sm text-zinc-100 transition hover:border-zinc-500"
+              >
+                Open app
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="flex h-11 items-center rounded-lg px-3 text-sm text-zinc-300 transition hover:text-zinc-100"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  href="/register"
+                  className="flex h-11 items-center rounded-lg border border-zinc-700 px-4 text-sm text-zinc-100 transition hover:border-zinc-500"
+                >
+                  Register
+                </Link>
+              </>
+            )}
+          </nav>
+        </div>
+      </header>
+      <main className="mx-auto w-full max-w-5xl px-4 py-10">{children}</main>
+    </>
+  );
+}
+
+===== src\app\(public)\login\page.tsx =====
+import { LoginForm } from '@/components/auth/LoginForm';
+import { safeNextPath } from '@/lib/auth/route-access';
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string; error?: string }>;
+}) {
+  const { next, error } = await searchParams;
+
+  const notice =
+    error === 'inactive'
+      ? 'This account is not active.'
+      : error === 'link'
+        ? 'That email link is invalid or has expired. Sign in, or request a new link.'
+        : undefined;
+
+  return (
+    <div className="mx-auto max-w-sm space-y-6">
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold text-zinc-50">Sign in</h1>
+        <p className="text-sm text-zinc-500">Use the account you registered with.</p>
+      </div>
+      <LoginForm next={safeNextPath(next) ?? undefined} notice={notice} />
+    </div>
+  );
+}
+
+===== src\app\(public)\register\page.tsx =====
+import { RegisterForm } from '@/components/auth/RegisterForm';
+
+export default function RegisterPage() {
+  return (
+    <div className="mx-auto max-w-sm space-y-6">
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold text-zinc-50">Create an account</h1>
+        <p className="text-sm text-zinc-500">
+          Residents and commuters of Cabuyao can file reports and track repairs.
+        </p>
+      </div>
+      <RegisterForm />
+    </div>
+  );
+}
+
+===== src\app\(public)\forgot-password\page.tsx =====
+import { ForgotPasswordForm } from '@/components/auth/ForgotPasswordForm';
+
+export default function ForgotPasswordPage() {
+  return (
+    <div className="mx-auto max-w-sm space-y-6">
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold text-zinc-50">Reset your password</h1>
+        <p className="text-sm text-zinc-500">
+          Enter the email you registered with and we will send you a link.
+        </p>
+      </div>
+      <ForgotPasswordForm />
+    </div>
+  );
+}
+
+===== src\app\(public)\reset-password\page.tsx =====
+import Link from 'next/link';
+import { ResetPasswordForm } from '@/components/auth/ResetPasswordForm';
+import { createClient } from '@/lib/supabase/server';
+
+export default async function ResetPasswordPage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    return (
+      <div className="mx-auto max-w-sm space-y-4">
+        <h1 className="text-2xl font-semibold text-zinc-50">This link has expired</h1>
+        <p className="text-sm text-zinc-400">Reset links work once and expire after a short time.</p>
+        <Link
+          href="/forgot-password"
+          className="flex h-12 items-center justify-center rounded-lg border border-zinc-700 text-base text-zinc-100 transition hover:border-zinc-500"
+        >
+          Request a new link
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-sm space-y-6">
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold text-zinc-50">Choose a new password</h1>
+        <p className="text-sm text-zinc-500">You will be signed in once it is saved.</p>
+      </div>
+      <ResetPasswordForm />
+    </div>
+  );
+}
+
+===== src\components\auth\LoginForm.tsx =====
+'use client';
+
+import { useActionState } from 'react';
+import Link from 'next/link';
+import { Loader2 } from 'lucide-react';
+import { signIn, type AuthState } from '@/actions/auth';
+
+const inputClass =
+  'h-12 w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-base text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none';
+
+export function LoginForm({ next, notice }: { next?: string; notice?: string }) {
+  const [state, formAction, pending] = useActionState<AuthState, FormData>(signIn, undefined);
+
+  return (
+    <form action={formAction} className="space-y-4">
+      <input type="hidden" name="next" value={next ?? ''} />
+
+      {notice && (
+        <p className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300">
+          {notice}
+        </p>
+      )}
+
+      <div className="space-y-1.5">
+        <label htmlFor="email" className="text-sm text-zinc-400">Email</label>
+        <input id="email" name="email" type="email" autoComplete="email" required className={inputClass} />
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="password" className="text-sm text-zinc-400">Password</label>
+        <input id="password" name="password" type="password" autoComplete="current-password" required className={inputClass} />
+        <Link
+          href="/forgot-password"
+          className="inline-flex h-10 items-center text-sm text-zinc-400 underline underline-offset-4 hover:text-zinc-200"
+        >
+          Forgot your password?
+        </Link>
+      </div>
+
+      {state?.error && (
+        <p role="alert" className="text-sm text-zinc-100">{state.error}</p>
+      )}
+
+      <button
+        type="submit"
+        disabled={pending}
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-zinc-100 text-base font-medium text-zinc-950 transition hover:bg-white disabled:opacity-60"
+      >
+        {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+        {pending ? 'Signing in' : 'Sign in'}
+      </button>
+
+      <p className="text-center text-sm text-zinc-500">
+        No account yet?{' '}
+        <Link href="/register" className="text-zinc-200 underline underline-offset-4">
+          Register
+        </Link>
+      </p>
+    </form>
+  );
+}
+
+===== src\components\auth\RegisterForm.tsx =====
+'use client';
+
+import { useActionState } from 'react';
+import Link from 'next/link';
+import { Loader2 } from 'lucide-react';
+import { signUp, type AuthState } from '@/actions/auth';
+
+const inputClass =
+  'h-12 w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-base text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none';
+
+export function RegisterForm() {
+  const [state, formAction, pending] = useActionState<AuthState, FormData>(signUp, undefined);
+
+  return (
+    <form action={formAction} className="space-y-4">
+      <div className="space-y-1.5">
+        <label htmlFor="fullName" className="text-sm text-zinc-400">Full name</label>
+        <input id="fullName" name="fullName" type="text" autoComplete="name" required className={inputClass} />
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="email" className="text-sm text-zinc-400">Email</label>
+        <input id="email" name="email" type="email" autoComplete="email" required className={inputClass} />
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="phone" className="text-sm text-zinc-400">Mobile number (optional)</label>
+        <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="09171234567" className={inputClass} />
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="password" className="text-sm text-zinc-400">Password</label>
+        <input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required className={inputClass} />
+        <p className="text-xs text-zinc-600">At least 8 characters.</p>
+      </div>
+
+      {state?.error && (
+        <p role="alert" className="text-sm text-zinc-100">{state.error}</p>
+      )}
+      {state?.message && (
+        <p className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300">
+          {state.message}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={pending}
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-zinc-100 text-base font-medium text-zinc-950 transition hover:bg-white disabled:opacity-60"
+      >
+        {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+        {pending ? 'Creating account' : 'Create account'}
+      </button>
+
+      <p className="text-center text-sm text-zinc-500">
+        Already registered?{' '}
+        <Link href="/login" className="text-zinc-200 underline underline-offset-4">
+          Sign in
+        </Link>
+      </p>
+    </form>
+  );
+}
+
+===== src\components\auth\ForgotPasswordForm.tsx =====
+'use client';
+
+import { useActionState } from 'react';
+import Link from 'next/link';
+import { Loader2 } from 'lucide-react';
+import { requestPasswordReset, type AuthState } from '@/actions/auth';
+
+const inputClass =
+  'h-12 w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-base text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none';
+
+export function ForgotPasswordForm() {
+  const [state, formAction, pending] = useActionState<AuthState, FormData>(requestPasswordReset, undefined);
+
+  return (
+    <form action={formAction} className="space-y-4">
+      <div className="space-y-1.5">
+        <label htmlFor="email" className="text-sm text-zinc-400">Email</label>
+        <input id="email" name="email" type="email" autoComplete="email" required className={inputClass} />
+      </div>
+
+      {state?.error && <p role="alert" className="text-sm text-zinc-100">{state.error}</p>}
+      {state?.message && (
+        <p className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300">
+          {state.message}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={pending}
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-zinc-100 text-base font-medium text-zinc-950 transition hover:bg-white disabled:opacity-60"
+      >
+        {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+        Send reset link
+      </button>
+
+      <p className="text-center text-sm text-zinc-500">
+        <Link href="/login" className="text-zinc-200 underline underline-offset-4">
+          Back to sign in
+        </Link>
+      </p>
+    </form>
+  );
+}
+
+===== src\components\auth\ResetPasswordForm.tsx =====
+'use client';
+
+import { useActionState } from 'react';
+import { Loader2 } from 'lucide-react';
+import { updatePassword, type AuthState } from '@/actions/auth';
+
+const inputClass =
+  'h-12 w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-base text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none';
+
+export function ResetPasswordForm() {
+  const [state, formAction, pending] = useActionState<AuthState, FormData>(updatePassword, undefined);
+
+  return (
+    <form action={formAction} className="space-y-4">
+      <div className="space-y-1.5">
+        <label htmlFor="password" className="text-sm text-zinc-400">New password</label>
+        <input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required className={inputClass} />
+        <p className="text-xs text-zinc-600">At least 8 characters.</p>
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="confirm" className="text-sm text-zinc-400">Repeat the new password</label>
+        <input id="confirm" name="confirm" type="password" autoComplete="new-password" minLength={8} required className={inputClass} />
+      </div>
+
+      {state?.error && <p role="alert" className="text-sm text-zinc-100">{state.error}</p>}
+
+      <button
+        type="submit"
+        disabled={pending}
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-zinc-100 text-base font-medium text-zinc-950 transition hover:bg-white disabled:opacity-60"
+      >
+        {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+        Save new password
+      </button>
+    </form>
+  );
+}
+
+===== src\components\layout\AppHeader.tsx =====
+import Link from 'next/link';
+import { LogOut } from 'lucide-react';
+import { signOut } from '@/actions/auth';
+import type { Role } from '@/lib/auth/route-access';
+
+const ROLE_LABEL: Record<Role, string> = {
+  citizen: 'Citizen',
+  responder: 'Responder',
+  admin: 'Admin',
+};
+
+function navFor(role: Role): { href: string; label: string }[] {
+  const links = [
+    { href: '/report/new', label: 'Report' },
+    { href: '/my-reports', label: 'My reports' },
+    { href: '/map', label: 'Live map' },
+  ];
+  if (role === 'responder' || role === 'admin') links.push({ href: '/responder', label: 'Field queue' });
+  if (role === 'admin') {
+    links.push({ href: '/admin', label: 'Overview' });
+    links.push({ href: '/admin/dispatch', label: 'Dispatch' });
+    links.push({ href: '/admin/analytics', label: 'Analytics' });
+    links.push({ href: '/admin/users', label: 'Users' });
+  }
+  return links;
+}
+
+export function AppHeader({ fullName, role }: { fullName: string; role: Role }) {
+  return (
+    <header className="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+        <Link href="/" className="font-mono text-sm tracking-widest text-zinc-100">
+          ALERTO-CABUYAO
+        </Link>
+        <div className="flex items-center gap-3">
+          <div className="text-right leading-tight">
+            <p className="max-w-[10rem] truncate text-sm text-zinc-100">{fullName}</p>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+              {ROLE_LABEL[role]}
+            </p>
+          </div>
+          <form action={signOut}>
+            <button
+              type="submit"
+              aria-label="Sign out"
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-800 text-zinc-300 transition hover:border-zinc-600 hover:text-zinc-100"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          </form>
+        </div>
+      </div>
+      <nav aria-label="Main" className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2">
+        {navFor(role).map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className="flex h-10 shrink-0 items-center rounded-lg px-3 text-sm text-zinc-400 transition hover:text-zinc-100"
+          >
+            {l.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
+  );
+}
+
+===== ORIGINAL layout.tsx =====
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import { EmergencyBanner } from '@/components/layout/EmergencyBanner';
+import './globals.css';
+
+const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
+const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
+
+export const metadata: Metadata = {
+  title: 'ALERTO-CABUYAO',
+  description:
+    'Report damaged public property and community hazards in the City of Cabuyao, Laguna, and follow the repair.',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#09090b',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className="dark">
+      <body className={`${geistSans.variable} ${geistMono.variable} min-h-dvh antialiased`}>
+        <EmergencyBanner />
+        {children}
+      </body>
+    </html>
+  );
+}
+
+===== ORIGINAL globals.css =====
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: #09090b;
+  color: #fafafa;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
