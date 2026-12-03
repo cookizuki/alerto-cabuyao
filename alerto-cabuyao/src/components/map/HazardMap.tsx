@@ -18,7 +18,7 @@ export default function HazardMap({ reports }: { reports: MapReport[] }) {
       minZoom={12}
       maxBounds={CABUYAO_BOUNDS}
       maxBoundsViscosity={1}
-      className="h-[60dvh] min-h-[360px] w-full rounded-lg border border-zinc-800"
+      className="h-[calc(100dvh-220px)] min-h-[420px] w-full"
     >
       <LayersControl position="topright">
         <LayersControl.BaseLayer checked name="Map">
@@ -54,16 +54,16 @@ export default function HazardMap({ reports }: { reports: MapReport[] }) {
           >
             <Popup>
               <div className="space-y-2">
-                <p className="font-mono text-xs text-zinc-400">{r.ticket_code}</p>
-                <p className="text-sm font-medium text-zinc-50">{r.title}</p>
-                <p className="text-xs text-zinc-400">{r.category}</p>
+                <p className="font-mono text-xs text-slate-500">{r.ticket_code}</p>
+                <p className="text-sm font-bold leading-snug text-slate-900">{r.title}</p>
+                <p className="text-xs text-slate-600">{r.category}</p>
                 <div className="flex flex-wrap gap-1.5">
                   <StatusBadge status={r.status} />
                   <UrgencyBadge urgency={r.urgency} />
                 </div>
                 <Link
                   href={`/reports/${r.ticket_code}`}
-                  className="inline-block text-sm text-zinc-50 underline underline-offset-4"
+                  className="inline-block text-sm font-semibold text-crimson underline underline-offset-4"
                 >
                   View ticket
                 </Link>

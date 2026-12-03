@@ -6,11 +6,11 @@ export const PIPELINE: ReportStatus[] = ['Reported', 'Verified', 'Crew Dispatche
 
 export const OPEN_STATUSES: ReportStatus[] = ['Reported', 'Verified', 'Crew Dispatched'];
 
-// Reported stays neutral until a responder confirms the hazard.
+// Pin outlines, timeline dots and pipeline steps. Chosen to stay readable on a light map.
 export const STATUS_COLOR: Record<ReportStatus, string> = {
-  Reported: '#a1a1aa',
-  Verified: '#60a5fa',
-  'Crew Dispatched': '#c084fc',
-  Resolved: '#34d399',
-  'Duplicate / Closed': '#71717a',
+  Reported: '#d31135',
+  Verified: '#4f46e5',
+  'Crew Dispatched': '#0284c7',
+  Resolved: '#059669',
+  'Duplicate / Closed': '#64748b',
 };

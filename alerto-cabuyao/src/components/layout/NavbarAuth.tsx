@@ -1,30 +1,34 @@
 import Link from "next/link";
-import { LogOut } from "lucide-react";
-import { signOut } from "@/actions/auth";
 import { getSessionProfile } from "@/lib/auth/session";
-import { homeForRole } from "@/lib/auth/route-access";
+import type { Role } from "@/lib/auth/route-access";
 import { buttonClass } from "@/components/ui/Button";
+import { UserMenu } from "./UserMenu";
 
-/** Sign in / Register for visitors, Open app / Sign out for signed-in users. */
+function menuLinksFor(role: Role): { href: string; label: string }[] {
+  const links = [{ href: "/my-reports", label: "My reports" }];
+  if (role === "responder" || role === "admin") links.push({ href: "/responder", label: "Field queue" });
+  if (role === "admin") {
+    links.push({ href: "/admin", label: "Overview" });
+    links.push({ href: "/admin/dispatch", label: "Dispatch" });
+    links.push({ href: "/admin/analytics", label: "Analytics" });
+    links.push({ href: "/admin/users", label: "Users" });
+  }
+  return links;
+}
+
+/** Sign in and Register for visitors, the account menu for signed-in users. */
 export async function NavbarAuth() {
   const session = await getSessionProfile();
 
   if (session) {
+    const { profile, user } = session;
     return (
-      <div className="flex items-center gap-2">
-        <Link href={homeForRole(session.profile.role)} className={buttonClass("soft")}>
-          Open app
-        </Link>
-        <form action={signOut}>
-          <button
-            type="submit"
-            aria-label="Sign out"
-            className="flex size-11 items-center justify-center rounded-xl border border-line text-muted transition-colors hover:border-crimson-border hover:text-crimson"
-          >
-            <LogOut aria-hidden className="size-4" />
-          </button>
-        </form>
-      </div>
+      <UserMenu
+        fullName={profile.full_name}
+        email={user.email ?? null}
+        role={profile.role}
+        links={menuLinksFor(profile.role)}
+      />
     );
   }
 

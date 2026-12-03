@@ -6,7 +6,9 @@ import { PIPELINE } from '@/lib/domain/status';
 import type { ReportFilters } from '@/lib/domain/report-types';
 
 const selectClass =
-  'h-12 w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-sm text-zinc-100 focus:border-zinc-500 focus:outline-none';
+  'min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm font-medium text-ink focus:border-crimson focus:outline-none focus:ring-2 focus:ring-crimson/20';
+
+const labelClass = 'text-xs font-semibold text-slate-600';
 
 type Props = {
   value: ReportFilters;
@@ -23,9 +25,9 @@ export function FilterBar({ value, onChange, barangays, openOnly = false }: Prop
   const statuses = openOnly ? PIPELINE.filter((s) => s !== 'Resolved') : PIPELINE;
 
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       <label className="space-y-1">
-        <span className="text-xs text-zinc-500">Barangay</span>
+        <span className={labelClass}>Barangay</span>
         <select value={value.barangay} onChange={set('barangay')} className={selectClass}>
           <option value="all">All barangays</option>
           {barangays.map((b) => (
@@ -37,7 +39,7 @@ export function FilterBar({ value, onChange, barangays, openOnly = false }: Prop
       </label>
 
       <label className="space-y-1">
-        <span className="text-xs text-zinc-500">Hazard type</span>
+        <span className={labelClass}>Hazard type</span>
         <select value={value.category} onChange={set('category')} className={selectClass}>
           <option value="all">All types</option>
           {CATEGORIES.map((c) => (
@@ -49,7 +51,7 @@ export function FilterBar({ value, onChange, barangays, openOnly = false }: Prop
       </label>
 
       <label className="space-y-1">
-        <span className="text-xs text-zinc-500">Urgency</span>
+        <span className={labelClass}>Urgency</span>
         <select value={value.urgency} onChange={set('urgency')} className={selectClass}>
           <option value="all">All levels</option>
           {URGENCY_LEVELS.map((u) => (
@@ -61,7 +63,7 @@ export function FilterBar({ value, onChange, barangays, openOnly = false }: Prop
       </label>
 
       <label className="space-y-1">
-        <span className="text-xs text-zinc-500">Status</span>
+        <span className={labelClass}>Status</span>
         <select value={value.status} onChange={set('status')} className={selectClass}>
           <option value="open">All open</option>
           {!openOnly && <option value="all">Open and resolved</option>}

@@ -56,20 +56,20 @@ export function CameraCapture({ file, onChange, disabled }: Props) {
       />
 
       {previewUrl ? (
-        <div className="space-y-2">
+        <div className="space-y-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={previewUrl}
             alt="Photo of the hazard you will submit"
-            className="max-h-72 w-full rounded-lg border border-zinc-800 object-cover"
+            className="max-h-72 w-full rounded-2xl border border-line object-cover"
           />
           <button
             type="button"
             disabled={disabled}
             onClick={() => inputRef.current?.click()}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-zinc-700 text-sm text-zinc-100 transition hover:border-zinc-500 disabled:opacity-60"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-crimson-border bg-crimson-soft text-sm font-semibold text-crimson transition-colors hover:bg-crimson-border/50 disabled:opacity-60"
           >
-            <RefreshCw className="h-4 w-4" aria-hidden />
+            <RefreshCw className="size-4" aria-hidden />
             Retake photo
           </button>
         </div>
@@ -78,16 +78,18 @@ export function CameraCapture({ file, onChange, disabled }: Props) {
           type="button"
           disabled={disabled}
           onClick={() => inputRef.current?.click()}
-          className="flex h-40 w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-zinc-700 text-zinc-300 transition hover:border-zinc-500 disabled:opacity-60"
+          className="flex h-44 w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 px-4 text-center transition-colors hover:border-crimson hover:bg-crimson-soft/40 disabled:opacity-60"
         >
-          <Camera className="h-7 w-7" aria-hidden />
-          <span className="text-base">Take a photo of the hazard</span>
-          <span className="text-xs text-zinc-500">Opens your camera on a phone</span>
+          <span className="flex size-12 items-center justify-center rounded-full bg-crimson-soft text-crimson">
+            <Camera className="size-6" aria-hidden />
+          </span>
+          <span className="text-base font-semibold text-slate-800">Take a photo of the hazard</span>
+          <span className="text-sm text-slate-600">Opens your camera on a phone</span>
         </button>
       )}
 
       {error && (
-        <p role="alert" className="text-sm text-zinc-100">
+        <p role="alert" className="text-sm font-medium text-crimson-dark">
           {error}
         </p>
       )}

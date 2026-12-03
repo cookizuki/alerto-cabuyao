@@ -11,10 +11,10 @@ export default async function NewReportPage() {
     .order('name');
 
   return (
-    <div className="mx-auto max-w-xl space-y-6">
+    <div className="mx-auto w-full max-w-[720px] space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold text-zinc-50">Report a hazard</h1>
-        <p className="text-sm text-zinc-400">
+        <h1 className="text-xl font-extrabold text-slate-900 md:text-2xl">Report a hazard</h1>
+        <p className="text-sm text-slate-600">
           Broken streetlights, open drainage, potholes, fallen wires, blocked sidewalks, and
           damaged public property in Cabuyao.
         </p>

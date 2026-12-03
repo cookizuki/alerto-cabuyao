@@ -18,8 +18,8 @@ export default async function PublicMapPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold text-zinc-50">Live hazard map</h1>
-        <p className="text-sm text-zinc-400">
+        <h1 className="text-xl font-extrabold text-slate-900 md:text-2xl">Live hazard map</h1>
+        <p className="text-sm text-slate-600">
           Every report filed in Cabuyao, updated as the city verifies and repairs them.
         </p>
       </div>

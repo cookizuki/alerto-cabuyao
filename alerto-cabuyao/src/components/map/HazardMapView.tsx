@@ -26,21 +26,23 @@ export function HazardMapView({ initial, barangays }: Props) {
     <div className="space-y-4">
       <FilterBar value={filters} onChange={setFilters} barangays={barangays} />
 
-      <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-zinc-500">
-        <span>
-          {visible.length} of {reports.length} reports
+      <div className="flex items-center justify-between text-xs font-medium text-muted">
+        <span aria-live="polite">
+          Showing {visible.length} of {reports.length} reports
         </span>
         <span className="flex items-center gap-2">
           <span
-            className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-emerald-400' : 'bg-zinc-600'}`}
+            className={`size-2 rounded-full ${live ? 'bg-emerald-500' : 'bg-slate-300'}`}
             aria-hidden
           />
           {live ? 'Live' : 'Connecting'}
         </span>
       </div>
 
-      <HazardMapClient reports={visible} />
-      <MapLegend />
+      <div className="map-wrapper overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+        <HazardMapClient reports={visible} />
+        <MapLegend />
+      </div>
     </div>
   );
 }

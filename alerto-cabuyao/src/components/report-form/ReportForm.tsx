@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle2, Crosshair, Loader2, WifiOff } from 'lucide-react';
@@ -10,24 +12,34 @@ import { CATEGORIES } from '@/lib/domain/categories';
 import { URGENCY_LEVELS } from '@/lib/domain/urgency';
 import { reportSchema, type ReportInput } from '@/lib/validation/report.schema';
 import { isInsideCabuyao } from '@/lib/utils/geo';
+import { cn } from '@/lib/cn';
 import { useGeolocation } from '@/hooks/useGeolocation';
 import { MAX_UPLOAD_ATTEMPTS, usePhotoUpload } from '@/hooks/usePhotoUpload';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { LocationPickerClient } from '@/components/map/LocationPickerClient';
 import { CameraCapture } from './CameraCapture';
 import { DuplicateWarning, type NearbyDuplicate } from './DuplicateWarning';
-import Link from 'next/link';
 
 const inputClass =
-  'w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-base text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none';
+  'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-base text-slate-900 placeholder:text-slate-500 focus:border-crimson focus:outline-none focus:ring-2 focus:ring-crimson/20';
 
-function SectionLabel({ n, title }: { n: string; title: string }) {
+const labelClass = 'text-sm font-semibold text-slate-700';
+const errorClass = 'text-sm font-medium text-crimson-dark';
+
+function StepCard({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
-    <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-zinc-500">
-      <span>{n}</span>
-      <span className="h-px w-4 bg-zinc-800" aria-hidden />
-      <span>{title}</span>
-    </h2>
+    <section className="space-y-4 rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-6">
+      <h2 className="flex items-center gap-3 text-base font-bold text-slate-900">
+        <span
+          aria-hidden
+          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-crimson text-xs font-bold text-white"
+        >
+          {n}
+        </span>
+        {title}
+      </h2>
+      {children}
+    </section>
   );
 }
 
@@ -60,6 +72,8 @@ export function ReportForm({ userId, barangays }: Props) {
   const lng = watch('longitude');
   const accuracy = watch('gpsAccuracy');
   const barangayId = watch('barangayId');
+  const title = watch('title');
+  const description = watch('description');
   const position = lat != null && lng != null ? { lat, lng } : null;
   const outside = position != null && !isInsideCabuyao(position.lat, position.lng);
 
@@ -178,7 +192,19 @@ export function ReportForm({ userId, barangays }: Props) {
     locate();
   }
 
+  // What is still missing before the submit button turns on.
+  const missing: string[] = [];
+  if (!photo) missing.push('a photo');
+  if (!position || outside) missing.push('a pin inside Cabuyao');
+  if (!barangayId) missing.push('a barangay');
+  if (!category) missing.push('a hazard type');
+  if ((title ?? '').trim().length < 5) missing.push('a title');
+  if ((description ?? '').trim().length < 10) missing.push('a few details');
+  if (duplicates.length > 0 && !dupAck) missing.push('your answer on the nearby report');
+  const ready = missing.length === 0;
+
   const busy = sending || photoUpload.phase === 'compressing' || photoUpload.phase === 'uploading';
+  const blocked = !ready || !online;
   const buttonLabel =
     photoUpload.phase === 'compressing'
       ? 'Preparing photo'
@@ -190,66 +216,69 @@ export function ReportForm({ userId, barangays }: Props) {
 
   if (ticketCode) {
     return (
-      <div className="space-y-5 rounded-lg border border-zinc-800 bg-zinc-950 p-5">
-        <CheckCircle2 className="h-8 w-8 text-zinc-100" aria-hidden />
+      <div className="space-y-5 rounded-3xl border border-line bg-surface p-6 text-center shadow-card sm:p-8">
+        <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-50">
+          <CheckCircle2 className="size-8 text-emerald-600" aria-hidden />
+        </span>
         <div className="space-y-1">
-          <h2 className="text-xl font-semibold text-zinc-50">Report received</h2>
-          <p className="text-sm text-zinc-400">
-            Your ticket number is{' '}
-            <span className="font-mono text-zinc-100">{ticketCode}</span>. A responder will
-            verify it on site, then the city engineering office schedules a crew.
+          <h2 className="text-xl font-extrabold text-slate-900">Report received</h2>
+          <p className="text-sm text-slate-600">
+            Your ticket number is <span className="font-mono font-bold text-slate-900">{ticketCode}</span>.
+            A responder will verify it on site, then the city engineering office schedules a crew.
           </p>
         </div>
-        <Link
-          href={`/reports/${ticketCode}`}
-          className="flex h-12 w-full items-center justify-center rounded-lg border border-zinc-700 text-base text-zinc-100 transition hover:border-zinc-500"
-        >
-          View this ticket
-        </Link>
-        <button
-          type="button"
-          onClick={startAnother}
-          className="flex h-12 w-full items-center justify-center rounded-lg bg-zinc-100 text-base font-medium text-zinc-950 transition hover:bg-white"
-        >
-          Report another hazard
-        </button>
+        <div className="space-y-3">
+          <Link
+            href={`/reports/${ticketCode}`}
+            className="flex min-h-12 w-full items-center justify-center rounded-xl border border-crimson-border bg-crimson-soft text-base font-semibold text-crimson transition-colors hover:bg-crimson-border/50"
+          >
+            View this ticket
+          </Link>
+          <button
+            type="button"
+            onClick={startAnother}
+            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-crimson text-base font-bold text-white shadow-sm transition-colors hover:bg-crimson-dark"
+          >
+            Report another hazard
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-8" noValidate>
+    <form onSubmit={onSubmit} className="w-full space-y-5" noValidate>
       {!online && (
-        <p className="flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-200">
-          <WifiOff className="h-4 w-4 shrink-0" aria-hidden />
+        <p className="flex items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
+          <WifiOff className="size-4 shrink-0" aria-hidden />
           You are offline. Your answers stay on this screen until the connection is back.
         </p>
       )}
 
-      <section className="space-y-3">
-        <SectionLabel n="01" title="Photo" />
+      <StepCard n="1" title="Photo">
         <CameraCapture file={photo} onChange={setPhoto} disabled={busy} />
-      </section>
+      </StepCard>
 
-      <section className="space-y-3">
-        <SectionLabel n="02" title="Location" />
-        <LocationPickerClient position={position} accuracy={accuracy ?? null} onChange={handlePinChange} />
+      <StepCard n="2" title="Location">
+        <div className="map-wrapper overflow-hidden rounded-2xl border border-line">
+          <LocationPickerClient position={position} accuracy={accuracy ?? null} onChange={handlePinChange} />
+        </div>
 
         <button
           type="button"
           onClick={locate}
           disabled={geo.status === 'locating'}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-zinc-700 text-sm text-zinc-100 transition hover:border-zinc-500 disabled:opacity-60"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-crimson-border bg-crimson-soft text-sm font-semibold text-crimson transition-colors hover:bg-crimson-border/50 disabled:opacity-60"
         >
           {geo.status === 'locating' ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            <Loader2 className="size-4 animate-spin" aria-hidden />
           ) : (
-            <Crosshair className="h-4 w-4" aria-hidden />
+            <Crosshair className="size-4" aria-hidden />
           )}
           {geo.status === 'locating' ? 'Finding your location' : 'Use my current location'}
         </button>
 
-        <p className="text-sm text-zinc-400" aria-live="polite">
+        <p className="text-sm text-slate-600" aria-live="polite">
           {geo.status === 'denied' &&
             'Location permission is off. Tap the map to place the pin instead.'}
           {geo.status === 'unavailable' &&
@@ -265,13 +294,13 @@ export function ReportForm({ userId, barangays }: Props) {
           {accuracy == null && position && geo.status !== 'locating' && 'Pin placed by hand. Drag it to adjust.'}
         </p>
         {(errors.latitude || errors.longitude || outside) && (
-          <p role="alert" className="text-sm text-zinc-100">
+          <p role="alert" className={errorClass}>
             {outside ? 'That pin is outside Cabuyao City.' : 'Place the pin on the map.'}
           </p>
         )}
 
         <div className="space-y-1.5">
-          <label htmlFor="barangay" className="text-sm text-zinc-400">
+          <label htmlFor="barangay" className={labelClass}>
             Barangay
           </label>
           <select
@@ -281,7 +310,7 @@ export function ReportForm({ userId, barangays }: Props) {
               barangayTouched.current = true;
               setValue('barangayId', Number(e.target.value), { shouldValidate: true });
             }}
-            className={`${inputClass} h-12`}
+            className={`${inputClass} min-h-12`}
           >
             <option value="" disabled>
               Choose a barangay
@@ -292,28 +321,27 @@ export function ReportForm({ userId, barangays }: Props) {
               </option>
             ))}
           </select>
-          {detected && <p className="text-xs text-zinc-500">Nearest to the pin: {detected}</p>}
-          {errors.barangayId && <p role="alert" className="text-sm text-zinc-100">Choose a barangay.</p>}
+          {detected && <p className="text-xs text-slate-600">Nearest to the pin: {detected}</p>}
+          {errors.barangayId && <p role="alert" className={errorClass}>Choose a barangay.</p>}
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="landmark" className="text-sm text-zinc-400">
+          <label htmlFor="landmark" className={labelClass}>
             Nearby landmark (optional)
           </label>
           <input
             id="landmark"
             {...register('landmark')}
             placeholder="In front of the barangay hall"
-            className={`${inputClass} h-12`}
+            className={`${inputClass} min-h-12`}
           />
-          {errors.landmark && <p role="alert" className="text-sm text-zinc-100">{errors.landmark.message}</p>}
+          {errors.landmark && <p role="alert" className={errorClass}>{errors.landmark.message}</p>}
         </div>
-      </section>
+      </StepCard>
 
-      <section className="space-y-3">
-        <SectionLabel n="03" title="Hazard type" />
-        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Hazard type">
-          {CATEGORIES.map(({ value, hint, icon: Icon }) => {
+      <StepCard n="3" title="Hazard type">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Hazard type">
+          {CATEGORIES.map(({ value, hint, image }) => {
             const selected = category === value;
             return (
               <button
@@ -322,26 +350,26 @@ export function ReportForm({ userId, barangays }: Props) {
                 role="radio"
                 aria-checked={selected}
                 onClick={() => setValue('category', value, { shouldValidate: true })}
-                className={`flex min-h-24 flex-col items-start gap-1.5 rounded-lg border p-3 text-left transition ${
+                className={cn(
+                  'flex min-h-28 flex-col items-start gap-2 rounded-2xl border p-3 text-left transition-colors',
                   selected
-                    ? 'border-zinc-100 bg-zinc-900'
-                    : 'border-zinc-800 bg-zinc-950 hover:border-zinc-600'
-                }`}
+                    ? 'border-crimson bg-crimson-soft ring-2 ring-crimson/15'
+                    : 'border-line bg-surface hover:border-crimson-border hover:bg-crimson-soft/40'
+                )}
               >
-                <Icon className="h-5 w-5 text-zinc-100" aria-hidden />
-                <span className="text-sm font-medium text-zinc-100">{value}</span>
-                <span className="text-xs text-zinc-500">{hint}</span>
+                <Image src={image} alt="" width={96} height={96} className="size-10 object-contain" />
+                <span className="text-sm font-bold text-slate-900">{value}</span>
+                <span className="text-xs text-slate-600">{hint}</span>
               </button>
             );
           })}
         </div>
-        {errors.category && <p role="alert" className="text-sm text-zinc-100">Pick a hazard type.</p>}
-      </section>
+        {errors.category && <p role="alert" className={errorClass}>Pick a hazard type.</p>}
+      </StepCard>
 
-      <section className="space-y-3">
-        <SectionLabel n="04" title="Urgency" />
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Urgency">
-          {URGENCY_LEVELS.map(({ value, hint, dot }) => {
+      <StepCard n="4" title="Urgency">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" role="radiogroup" aria-label="Urgency">
+          {URGENCY_LEVELS.map(({ value, hint, dot, edge, tint }) => {
             const selected = urgency === value;
             return (
               <button
@@ -350,39 +378,38 @@ export function ReportForm({ userId, barangays }: Props) {
                 role="radio"
                 aria-checked={selected}
                 onClick={() => setValue('urgency', value, { shouldValidate: true })}
-                className={`flex min-h-16 flex-col items-start gap-1 rounded-lg border p-3 text-left transition ${
-                  selected
-                    ? 'border-zinc-100 bg-zinc-900'
-                    : 'border-zinc-800 bg-zinc-950 hover:border-zinc-600'
-                }`}
+                className={cn(
+                  'flex min-h-20 flex-col items-start gap-1 rounded-2xl border border-l-4 p-3 text-left transition-colors',
+                  edge,
+                  selected ? tint : 'border-line bg-surface hover:bg-subtle'
+                )}
               >
-                <span className="flex items-center gap-2 text-sm font-medium text-zinc-100">
-                  <span className={`h-2.5 w-2.5 rounded-full ${dot}`} aria-hidden />
+                <span className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                  <span className={cn('size-2.5 rounded-full', dot)} aria-hidden />
                   {value}
                 </span>
-                <span className="text-xs text-zinc-500">{hint}</span>
+                <span className="text-xs text-slate-600">{hint}</span>
               </button>
             );
           })}
         </div>
-      </section>
+      </StepCard>
 
-      <section className="space-y-3">
-        <SectionLabel n="05" title="Details" />
+      <StepCard n="5" title="Details">
         <div className="space-y-1.5">
-          <label htmlFor="title" className="text-sm text-zinc-400">
+          <label htmlFor="title" className={labelClass}>
             Short title
           </label>
           <input
             id="title"
             {...register('title')}
             placeholder="Open manhole beside the highway"
-            className={`${inputClass} h-12`}
+            className={`${inputClass} min-h-12`}
           />
-          {errors.title && <p role="alert" className="text-sm text-zinc-100">{errors.title.message}</p>}
+          {errors.title && <p role="alert" className={errorClass}>{errors.title.message}</p>}
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="description" className="text-sm text-zinc-400">
+          <label htmlFor="description" className={labelClass}>
             What did you see?
           </label>
           <textarea
@@ -393,27 +420,41 @@ export function ReportForm({ userId, barangays }: Props) {
             className={`${inputClass} py-3`}
           />
           {errors.description && (
-            <p role="alert" className="text-sm text-zinc-100">{errors.description.message}</p>
+            <p role="alert" className={errorClass}>{errors.description.message}</p>
           )}
         </div>
-      </section>
+      </StepCard>
 
       <DuplicateWarning duplicates={duplicates} acknowledged={dupAck} onAcknowledge={setDupAck} />
 
       {submitError && (
-        <p role="alert" className="rounded-lg border border-zinc-600 bg-zinc-900 px-3 py-2 text-sm text-zinc-100">
+        <p
+          role="alert"
+          className="rounded-2xl border border-crimson-border bg-crimson-soft px-4 py-3 text-sm font-medium text-crimson-dark"
+        >
           {submitError}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={busy || !online}
-        className="flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-zinc-100 text-base font-medium text-zinc-950 transition hover:bg-white disabled:opacity-60"
-      >
-        {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-        {buttonLabel}
-      </button>
+      <div className="space-y-2">
+        <button
+          type="submit"
+          disabled={busy || blocked}
+          className={cn(
+            'flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl text-base font-bold transition-colors',
+            blocked && !busy
+              ? 'cursor-not-allowed bg-slate-200 text-slate-500'
+              : 'bg-crimson text-white shadow-sm hover:bg-crimson-dark',
+            busy && 'opacity-80'
+          )}
+        >
+          {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
+          {buttonLabel}
+        </button>
+        {!ready && !busy && (
+          <p className="text-center text-sm text-slate-600">Still needed: {missing.join(', ')}.</p>
+        )}
+      </div>
     </form>
   );
 }

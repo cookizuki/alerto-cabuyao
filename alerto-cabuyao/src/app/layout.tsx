@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body className="min-h-dvh">
         <ToastProvider>
-          <div className="sticky top-0 z-40">
+          <div className="sticky top-0 z-50">
             <EmergencyBanner />
             <Navbar authSlot={<NavbarAuth />} />
           </div>

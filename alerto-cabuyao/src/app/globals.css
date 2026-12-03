@@ -7,6 +7,8 @@
   component changes.
 */
 :root {
+  color-scheme: light;
+
   --ac-red: #d31135;
   --ac-red-dark: #a80c29;
   --ac-red-soft: #fff1f3;
@@ -74,4 +76,22 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/*
+  Leaflet stacks its panes and controls at z-index 400 to 1000. Wrapping every
+  map in its own stacking context keeps those layers below the sticky header.
+*/
+.map-wrapper {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
 }

@@ -16,7 +16,7 @@ type Props = {
 
 const pinIcon = L.divIcon({
   className: '',
-  html: '<div style="width:22px;height:22px;border-radius:9999px;background:#fafafa;border:3px solid #09090b;box-shadow:0 0 0 2px #fafafa"></div>',
+  html: '<div style="width:22px;height:22px;border-radius:9999px;background:#D31135;border:3px solid #ffffff;box-shadow:0 0 0 2px #D31135,0 2px 6px rgba(15,23,42,.35)"></div>',
   iconSize: [22, 22],
   iconAnchor: [11, 11],
 });
@@ -60,7 +60,7 @@ export default function LocationPicker({ position, accuracy, onChange }: Props) 
       minZoom={12}
       maxBounds={CABUYAO_BOUNDS}
       maxBoundsViscosity={1}
-      className="h-72 w-full rounded-lg border border-zinc-800"
+      className="h-80 w-full sm:h-96"
     >
       <LayersControl position="topright">
         <LayersControl.BaseLayer checked name="Map">
@@ -86,7 +86,7 @@ export default function LocationPicker({ position, accuracy, onChange }: Props) 
             <Circle
               center={[position.lat, position.lng]}
               radius={accuracy}
-              pathOptions={{ color: '#a1a1aa', weight: 1, fillColor: '#a1a1aa', fillOpacity: 0.12 }}
+              pathOptions={{ color: '#D31135', weight: 1, fillColor: '#D31135', fillOpacity: 0.1 }}
             />
           )}
           <Marker
