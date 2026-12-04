@@ -1,20 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/cn";
 
 /**
- * Reflects the browser's connection state. Once Supabase Realtime is wired in,
- * pass its channel status through the `status` prop to override this.
+ * Shows "Cabuyao City Live" only while the browser is online AND the realtime
+ * connection to the database is up. Otherwise it says why it is not live.
  */
-export function LiveIndicator({
-  status,
-  className,
-}: {
-  status?: "live" | "offline";
-  className?: string;
-}) {
+export function LiveIndicator({ className }: { status?: "live" | "offline"; className?: string }) {
+  const supabase = useMemo(() => createClient(), []);
   const [online, setOnline] = useState(true);
+  const [connected, setConnected] = useState(false);
 
   useEffect(() => {
     const sync = () => setOnline(navigator.onLine);
@@ -27,7 +24,17 @@ export function LiveIndicator({
     };
   }, []);
 
-  const isLive = status ? status === "live" : online;
+  useEffect(() => {
+    const channel = supabase
+      .channel("live-pill")
+      .subscribe((state) => setConnected(state === "SUBSCRIBED"));
+    return () => {
+      void supabase.removeChannel(channel);
+    };
+  }, [supabase]);
+
+  const isLive = online && connected;
+  const label = !online ? "You are offline" : connected ? "Cabuyao City Live" : "Connecting";
 
   return (
     <span
@@ -43,7 +50,7 @@ export function LiveIndicator({
         aria-hidden
         className={cn("size-2 rounded-full", isLive ? "animate-pulse bg-emerald-500" : "bg-amber-500")}
       />
-      {isLive ? "Cabuyao City Live" : "You are offline"}
+      {label}
     </span>
   );
 }

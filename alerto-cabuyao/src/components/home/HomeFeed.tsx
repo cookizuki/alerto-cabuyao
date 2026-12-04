@@ -1,8 +1,11 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { CategoryId, HazardReport, ReportStatus, Urgency } from "@/lib/types";
 import { BARANGAYS, PIPELINE, STATUS_LABEL, URGENCIES } from "@/lib/constants";
+import { toggleConfirmation } from "@/actions/confirmations";
+import { useRealtimeFeed } from "@/hooks/useRealtimeFeed";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { SearchInput, SelectField } from "@/components/ui/Fields";
 import { useToast } from "@/components/ui/Toast";
@@ -12,9 +15,16 @@ import { cn } from "@/lib/cn";
 
 const STATUS_FILTERS: ReadonlyArray<ReportStatus | "all"> = ["all", ...PIPELINE];
 
-export function HomeFeed({ initialReports }: { initialReports: readonly HazardReport[] }) {
+export function HomeFeed({
+  initialReports,
+  userId,
+}: {
+  initialReports: readonly HazardReport[];
+  userId: string | null;
+}) {
   const toast = useToast();
-  const [reports, setReports] = useState<readonly HazardReport[]>(initialReports);
+  const router = useRouter();
+  const { reports, setReports } = useRealtimeFeed(initialReports, userId);
   const [category, setCategory] = useState<CategoryId | "all">("all");
   const [status, setStatus] = useState<ReportStatus | "all">("all");
   const [barangay, setBarangay] = useState("all");
@@ -53,18 +63,31 @@ export function HomeFeed({ initialReports }: { initialReports: readonly HazardRe
     setSearch("");
   }
 
-  function toggleConfirm(id: string) {
+  async function toggleConfirm(id: string) {
+    if (!userId) {
+      toast.show("Sign in to confirm a report.");
+      router.push("/login?next=/");
+      return;
+    }
     const target = reports.find((r) => r.id === id);
     if (!target) return;
+
+    // Show the change right away, then settle on what the server says.
     const nowConfirmed = !target.confirmedByMe;
-    setReports((prev) =>
-      prev.map((r) =>
-        r.id === id
-          ? { ...r, confirmedByMe: nowConfirmed, confirmCount: r.confirmCount + (nowConfirmed ? 1 : -1) }
-          : r,
-      ),
-    );
-    toast.show(nowConfirmed ? "Thanks, your confirmation was added." : "Confirmation removed.");
+    const apply = (confirmed: boolean, count: number) =>
+      setReports((prev) =>
+        prev.map((r) => (r.id === id ? { ...r, confirmedByMe: confirmed, confirmCount: count } : r)),
+      );
+    apply(nowConfirmed, Math.max(0, target.confirmCount + (nowConfirmed ? 1 : -1)));
+
+    const result = await toggleConfirmation(id);
+    if (!result.ok) {
+      apply(target.confirmedByMe, target.confirmCount);
+      toast.show(result.error);
+      return;
+    }
+    apply(result.confirmed, result.count);
+    toast.show(result.confirmed ? "Thanks, your confirmation was added." : "Confirmation removed.");
   }
 
   return (
