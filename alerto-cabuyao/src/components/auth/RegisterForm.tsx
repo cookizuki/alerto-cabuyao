@@ -39,6 +39,17 @@ export function RegisterForm() {
         <p className="text-xs text-slate-500">At least 8 characters.</p>
       </div>
 
+      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm text-slate-700">
+        <input type="checkbox" name="privacy" required className="mt-0.5 size-5 accent-[#D31135]" />
+        <span>
+          I have read the{' '}
+          <Link href="/privacy" target="_blank" className={authLinkClass}>
+            Privacy Notice
+          </Link>{' '}
+          and agree to how my data is used.
+        </span>
+      </label>
+
       {state?.error && (
         <p role="alert" className={authErrorClass}>{state.error}</p>
       )}
