@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import { DispatchPanel } from '@/components/dispatch/DispatchPanel';
+import { HidePanel } from '@/components/dispatch/HidePanel';
 import { MergePanel } from '@/components/dispatch/MergePanel';
 import { PanelNotice } from '@/components/dispatch/PanelShell';
+import { RejectPanel } from '@/components/dispatch/RejectPanel';
 import { ResolvePanel } from '@/components/dispatch/ResolvePanel';
 import { VerifyPanel } from '@/components/dispatch/VerifyPanel';
 import { TicketDetail } from '@/components/tickets/TicketDetail';
@@ -17,6 +19,10 @@ export default async function DispatchTicketPage({ params }: { params: Promise<{
   if (!data) notFound();
 
   const { report, nearby } = data;
+  const closed =
+    report.status === 'Resolved' ||
+    report.status === 'Duplicate / Closed' ||
+    report.status === 'Rejected';
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -38,18 +44,24 @@ export default async function DispatchTicketPage({ params }: { params: Promise<{
               </PanelNotice>
               <VerifyPanel reportId={report.id} category={report.category} urgency={report.urgency} />
               <MergePanel reportId={report.id} nearby={nearby} />
+              <RejectPanel reportId={report.id} />
             </>
           )}
           {report.status === 'Verified' && (
             <>
               <DispatchPanel reportId={report.id} />
               <MergePanel reportId={report.id} nearby={nearby} />
+              <RejectPanel reportId={report.id} />
             </>
           )}
           {report.status === 'Crew Dispatched' && <ResolvePanel reportId={report.id} />}
-          {(report.status === 'Resolved' || report.status === 'Duplicate / Closed') && (
-            <PanelNotice>This ticket is closed.</PanelNotice>
-          )}
+          {closed && <PanelNotice>This ticket is closed.</PanelNotice>}
+          <HidePanel
+            reportId={report.id}
+            isHidden={report.is_hidden}
+            hiddenReason={report.hidden_reason}
+            photosRemoved={report.photos_removed}
+          />
         </div>
       </TicketDetail>
     </div>

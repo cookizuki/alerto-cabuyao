@@ -38,6 +38,17 @@ export function TicketDetail({ data, children }: { data: TicketData; children?: 
         </div>
       </header>
 
+      {report.is_hidden && (
+        <p className="rounded-lg border border-zinc-600 bg-zinc-900 px-3 py-2 text-sm text-zinc-200">
+          Hidden from the public{report.hidden_reason ? `: ${report.hidden_reason}` : '.'}
+        </p>
+      )}
+      {report.status === 'Rejected' && report.rejection_reason && (
+        <p className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300">
+          Closed as not a valid hazard: {report.rejection_reason}
+        </p>
+      )}
+
       <section aria-label="Status" className="space-y-3">
         <StatusPipeline status={report.status} />
         {report.assigned_crew && (
@@ -48,7 +59,13 @@ export function TicketDetail({ data, children }: { data: TicketData; children?: 
       {children}
 
       <section aria-label="Photos" className="space-y-3">
-        <BeforeAfterPhotos beforeUrl={beforeUrl} afterUrl={afterUrl} />
+        {report.photos_removed ? (
+          <p className="rounded-lg border border-dashed border-zinc-800 px-3 py-6 text-center text-sm text-zinc-500">
+            The photos for this report were deleted by an administrator.
+          </p>
+        ) : (
+          <BeforeAfterPhotos beforeUrl={beforeUrl} afterUrl={afterUrl} />
+        )}
         {report.resolution_notes && (
           <p className="text-sm text-zinc-400">Repair notes: {report.resolution_notes}</p>
         )}

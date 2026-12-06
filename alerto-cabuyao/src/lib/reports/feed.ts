@@ -4,11 +4,11 @@ import type { HazardReport } from '@/lib/types';
 import { toFeedReport } from './adapter';
 
 export const FEED_COLUMNS =
-  'id, category, urgency, status, title, description, barangay_id, created_at';
+  'id, ticket_code, category, urgency, status, title, description, barangay_id, created_at';
 
 // Works with both the server client and the browser client.
-// Newest first, merged duplicates left out, with confirmation totals and the
-// signed-in user's own confirmations.
+// Newest first, merged duplicates and rejected tickets left out, with confirmation
+// totals and the signed-in user's own confirmations.
 export async function fetchFeed(
   supabase: SupabaseClient<Database>,
   userId: string | null,
@@ -19,6 +19,7 @@ export async function fetchFeed(
       .from('hazard_reports')
       .select(FEED_COLUMNS)
       .neq('status', 'Duplicate / Closed')
+      .neq('status', 'Rejected')
       .order('created_at', { ascending: false })
       .limit(limit),
     supabase.from('barangays').select('id, name'),

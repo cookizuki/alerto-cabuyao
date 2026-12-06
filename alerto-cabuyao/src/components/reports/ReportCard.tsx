@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Clock } from "lucide-react";
 import type { HazardReport } from "@/lib/types";
 import { barangayLabel, formatMinutesAgo, getCategory } from "@/lib/constants";
@@ -15,7 +16,7 @@ export function ReportCard({
   const category = getCategory(report.category);
 
   return (
-    <article className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-crimson-border">
+    <article className="relative flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-crimson-border">
       <div className="flex items-start gap-3">
         <Image
           src={category.icon}
@@ -35,7 +36,21 @@ export function ReportCard({
             </p>
             <StatusBadge status={report.status} />
           </div>
-          <h3 className="mt-1 text-sm font-bold leading-snug text-ink">{report.title}</h3>
+          <h3 className="mt-1 text-sm font-bold leading-snug text-ink">
+            {report.ticketCode ? (
+              <Link
+                href={`/reports/${report.ticketCode}`}
+                className="after:absolute after:inset-0 hover:underline focus-visible:underline"
+              >
+                {report.title}
+              </Link>
+            ) : (
+              report.title
+            )}
+          </h3>
+          {report.ticketCode && (
+            <p className="mt-0.5 font-mono text-[11px] text-muted">{report.ticketCode}</p>
+          )}
           <p className="mt-1 text-xs leading-relaxed text-muted">{report.description}</p>
         </div>
       </div>
@@ -45,11 +60,13 @@ export function ReportCard({
           <span className="text-xs font-medium text-muted">{category.name}</span>
           <UrgencyBadge urgency={report.urgency} />
         </div>
-        <ConfirmButton
-          count={report.confirmCount}
-          confirmed={report.confirmedByMe}
-          onToggle={() => onToggleConfirm(report.id)}
-        />
+        <div className="relative z-10">
+          <ConfirmButton
+            count={report.confirmCount}
+            confirmed={report.confirmedByMe}
+            onToggle={() => onToggleConfirm(report.id)}
+          />
+        </div>
       </div>
     </article>
   );

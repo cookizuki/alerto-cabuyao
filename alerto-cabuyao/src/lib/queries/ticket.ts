@@ -8,7 +8,7 @@ export async function loadTicket(id: string) {
   const { data: report } = await supabase
     .from('hazard_reports')
     .select(
-      'id, ticket_code, category, urgency, status, title, description, landmark, barangay_id, latitude, longitude, before_photo_url, after_photo_url, assigned_crew, resolution_notes, duplicate_of, created_at, resolved_at'
+      'id, ticket_code, category, urgency, status, title, description, landmark, barangay_id, latitude, longitude, before_photo_url, after_photo_url, assigned_crew, resolution_notes, duplicate_of, rejection_reason, is_hidden, hidden_reason, photos_removed, created_at, resolved_at'
     )
     .eq('id', id)
     .maybeSingle();

@@ -1,7 +1,8 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import Link from 'next/link';
+import Script from 'next/script';
 import { Loader2 } from 'lucide-react';
 import { signUp, type AuthState } from '@/actions/auth';
 import {
@@ -13,8 +14,19 @@ import {
   authLinkClass,
 } from './styles';
 
+// Set NEXT_PUBLIC_TURNSTILE_SITE_KEY to show the Cloudflare security check.
+// Without it the form works as before, so local development needs no key.
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
 export function RegisterForm() {
   const [state, formAction, pending] = useActionState<AuthState, FormData>(signUp, undefined);
+
+  // A check can only be used once, so ask for a fresh one after a failed attempt.
+  useEffect(() => {
+    if (state?.error) {
+      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+    }
+  }, [state]);
 
   return (
     <form action={formAction} className="space-y-4">
@@ -49,6 +61,18 @@ export function RegisterForm() {
           and agree to how my data is used.
         </span>
       </label>
+
+      {TURNSTILE_SITE_KEY && (
+        <>
+          <Script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            strategy="afterInteractive"
+            async
+            defer
+          />
+          <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="light" />
+        </>
+      )}
 
       {state?.error && (
         <p role="alert" className={authErrorClass}>{state.error}</p>

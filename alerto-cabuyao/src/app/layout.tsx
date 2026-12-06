@@ -7,6 +7,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { NavbarAuth } from "@/components/layout/NavbarAuth";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { ToastProvider } from "@/components/ui/Toast";
+import { ServiceWorkerRegister } from "@/components/layout/ServiceWorkerRegister";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {children}
           </main>
           <BottomNav />
+          <ServiceWorkerRegister />
         </ToastProvider>
       </body>
     </html>

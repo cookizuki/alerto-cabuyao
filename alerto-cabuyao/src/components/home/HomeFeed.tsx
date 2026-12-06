@@ -43,7 +43,8 @@ export function HomeFeed({
       return (
         r.title.toLowerCase().includes(q) ||
         r.description.toLowerCase().includes(q) ||
-        r.barangay.toLowerCase().includes(q)
+        r.barangay.toLowerCase().includes(q) ||
+        (r.ticketCode ?? "").toLowerCase().includes(q)
       );
     });
   }, [reports, category, status, barangay, urgency, search]);

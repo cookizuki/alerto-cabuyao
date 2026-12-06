@@ -6,6 +6,7 @@ const STYLE: Record<ReportStatus, string> = {
   'Crew Dispatched': 'border-sky-200 bg-sky-50 text-sky-700',
   Resolved: 'border-emerald-200 bg-emerald-50 text-emerald-700',
   'Duplicate / Closed': 'border-line bg-subtle text-muted',
+  Rejected: 'border-line bg-subtle text-muted',
 };
 
 export function StatusBadge({ status }: { status: ReportStatus }) {

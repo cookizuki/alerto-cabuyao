@@ -39,6 +39,8 @@ type Filterable = Pick<MapReport, 'status' | 'barangay_id' | 'category' | 'urgen
 
 export function applyFilters<T extends Filterable>(reports: T[], f: ReportFilters): T[] {
   return reports.filter((r) => {
+    // Rejected tickets never show on public maps or lists, even to staff.
+    if (r.status === 'Rejected') return false;
     if (r.status === 'Duplicate / Closed' && f.status !== 'Duplicate / Closed') return false;
     if (f.barangay !== 'all' && String(r.barangay_id) !== f.barangay) return false;
     if (f.category !== 'all' && r.category !== f.category) return false;

@@ -122,11 +122,17 @@ export type Database = {
           dispatched_by: string | null
           duplicate_of: string | null
           gps_accuracy_m: number | null
+          hidden_at: string | null
+          hidden_by: string | null
+          hidden_reason: string | null
           id: string
+          is_hidden: boolean
           landmark: string | null
           latitude: number | null
           location: unknown
           longitude: number | null
+          photos_removed: boolean
+          rejection_reason: string | null
           reporter_id: string | null
           resolution_notes: string | null
           resolved_at: string | null
@@ -152,11 +158,17 @@ export type Database = {
           dispatched_by?: string | null
           duplicate_of?: string | null
           gps_accuracy_m?: number | null
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
           id?: string
+          is_hidden?: boolean
           landmark?: string | null
           latitude?: never
           location: unknown
           longitude?: never
+          photos_removed?: boolean
+          rejection_reason?: string | null
           reporter_id?: string | null
           resolution_notes?: string | null
           resolved_at?: string | null
@@ -181,11 +193,17 @@ export type Database = {
           dispatched_by?: string | null
           duplicate_of?: string | null
           gps_accuracy_m?: number | null
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
           id?: string
+          is_hidden?: boolean
           landmark?: string | null
           latitude?: never
           location?: unknown
           longitude?: never
+          photos_removed?: boolean
+          rejection_reason?: string | null
           reporter_id?: string | null
           resolution_notes?: string | null
           resolved_at?: string | null
@@ -228,6 +246,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "hazard_reports_hidden_by_fkey"
+            columns: ["hidden_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "hazard_reports_reporter_id_fkey"
             columns: ["reporter_id"]
             isOneToOne: false
@@ -258,6 +283,7 @@ export type Database = {
           id: string
           is_active: boolean
           phone: string | null
+          privacy_accepted_at: string | null
           role: Database["public"]["Enums"]["user_role"]
           updated_at: string
         }
@@ -269,6 +295,7 @@ export type Database = {
           id: string
           is_active?: boolean
           phone?: string | null
+          privacy_accepted_at?: string | null
           role?: Database["public"]["Enums"]["user_role"]
           updated_at?: string
         }
@@ -279,6 +306,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           phone?: string | null
+          privacy_accepted_at?: string | null
           role?: Database["public"]["Enums"]["user_role"]
           updated_at?: string
         }
@@ -547,6 +575,7 @@ export type Database = {
         | "Crew Dispatched"
         | "Resolved"
         | "Duplicate / Closed"
+        | "Rejected"
       urgency_level: "Low" | "Moderate" | "High" | "Critical"
       user_role: "citizen" | "responder" | "admin"
     }
@@ -690,6 +719,7 @@ export const Constants = {
         "Crew Dispatched",
         "Resolved",
         "Duplicate / Closed",
+        "Rejected",
       ],
       urgency_level: ["Low", "Moderate", "High", "Critical"],
       user_role: ["citizen", "responder", "admin"],

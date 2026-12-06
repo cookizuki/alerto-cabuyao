@@ -65,16 +65,23 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
 
   const { fullName, email, phone, password } = parsed.data;
   const supabase = await createClient();
+  const token = formData.get('cf-turnstile-response');
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: { full_name: fullName, phone, privacy_accepted_at: new Date().toISOString() },
       emailRedirectTo: `${await siteOrigin()}/auth/callback`,
+      captchaToken: typeof token === 'string' && token ? token : undefined,
     },
   });
 
-  if (error) return { error: error.message };
+  if (error) {
+    if (error.message.toLowerCase().includes('captcha')) {
+      return { error: 'Please complete the security check and try again.' };
+    }
+    return { error: error.message };
+  }
 
   // With email confirmation turned on, there is no session yet.
   if (!data.session) {

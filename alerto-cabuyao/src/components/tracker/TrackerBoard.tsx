@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { HazardReport, ReportStatus } from "@/lib/types";
 import { PIPELINE, STATUS_LABEL, barangayLabel, formatMinutesAgo, getCategory } from "@/lib/constants";
 import { StatusBadge } from "@/components/ui/Badges";
@@ -69,7 +70,7 @@ export function TrackerBoard({ reports }: { reports: readonly HazardReport[] }) 
           {visible.map((report) => {
             const category = getCategory(report.category);
             return (
-              <li key={report.id} className="space-y-3 rounded-2xl border border-line bg-surface p-4">
+              <li key={report.id} className="relative space-y-3 rounded-2xl border border-line bg-surface p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-start gap-3">
                     <Image
@@ -80,9 +81,21 @@ export function TrackerBoard({ reports }: { reports: readonly HazardReport[] }) 
                       className="size-9 shrink-0 object-contain"
                     />
                     <div className="min-w-0">
-                      <p className="text-sm font-bold leading-snug text-ink">{report.title}</p>
+                      <p className="text-sm font-bold leading-snug text-ink">
+                        {report.ticketCode ? (
+                          <Link
+                            href={`/reports/${report.ticketCode}`}
+                            className="after:absolute after:inset-0 hover:underline focus-visible:underline"
+                          >
+                            {report.title}
+                          </Link>
+                        ) : (
+                          report.title
+                        )}
+                      </p>
                       <p className="text-xs text-muted">
                         {barangayLabel(report.barangay)}, {formatMinutesAgo(report.minutesAgo)}
+                        {report.ticketCode ? ` / ${report.ticketCode}` : ""}
                       </p>
                     </div>
                   </div>

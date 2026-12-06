@@ -1,13 +1,14 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, House, Phone, Plus } from "lucide-react";
+import { ClipboardList, House, Map as MapIcon, Phone, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const TABS = [
   { href: "/", label: "Home", icon: House },
   { href: "/report/new", label: "Report", icon: Plus },
+  { href: "/map", label: "Map", icon: MapIcon },
   { href: "/tracker", label: "Tracker", icon: ClipboardList },
   { href: "/hotlines", label: "Hotlines", icon: Phone },
 ];
@@ -20,7 +21,7 @@ export function BottomNav() {
       aria-label="Primary"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <ul className="grid grid-cols-4 gap-1 px-3 py-1.5">
+      <ul className="grid grid-cols-5 gap-1 px-2 py-1.5">
         {TABS.map(({ href, label, icon: Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
           return (

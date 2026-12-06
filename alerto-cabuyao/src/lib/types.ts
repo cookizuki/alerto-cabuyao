@@ -17,6 +17,8 @@ export type ReportStatus =
 
 export interface HazardReport {
   id: string;
+  /** Ticket number such as ALC-2026-000001. Missing on the old mock data. */
+  ticketCode?: string;
   category: CategoryId;
   barangay: string;
   title: string;

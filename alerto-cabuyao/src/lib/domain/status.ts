@@ -8,9 +8,10 @@ export const OPEN_STATUSES: ReportStatus[] = ['Reported', 'Verified', 'Crew Disp
 
 // Pin outlines, timeline dots and pipeline steps. Chosen to stay readable on a light map.
 export const STATUS_COLOR: Record<ReportStatus, string> = {
-  Reported: '#d31135',
-  Verified: '#4f46e5',
-  'Crew Dispatched': '#0284c7',
-  Resolved: '#059669',
-  'Duplicate / Closed': '#64748b',
+  Reported: '#a1a1aa',
+  Verified: '#60a5fa',
+  'Crew Dispatched': '#c084fc',
+  Resolved: '#34d399',
+  'Duplicate / Closed': '#71717a',
+  Rejected: '#71717a',
 };

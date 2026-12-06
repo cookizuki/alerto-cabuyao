@@ -9,6 +9,14 @@ export function StatusPipeline({ status }: { status: ReportStatus }) {
     );
   }
 
+  if (status === 'Rejected') {
+    return (
+      <p className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300">
+        This report was closed because it is not a valid hazard report.
+      </p>
+    );
+  }
+
   const current = PIPELINE.indexOf(status);
 
   return (

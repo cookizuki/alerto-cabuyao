@@ -4,15 +4,18 @@ import type { Database } from '@/types/database.types';
 
 type Row = Pick<
   Database['public']['Tables']['hazard_reports']['Row'],
-  'id' | 'category' | 'urgency' | 'status' | 'title' | 'description' | 'barangay_id' | 'created_at'
+  'id' | 'ticket_code' | 'category' | 'urgency' | 'status' | 'title' | 'description' | 'barangay_id' | 'created_at'
 >;
 
+// Rejected tickets are never loaded into the feed. The mapping only exists so the
+// table covers every status in the database.
 const STATUS_ID: Record<Database['public']['Enums']['report_status'], ReportStatus> = {
   Reported: 'reported',
   Verified: 'verified',
   'Crew Dispatched': 'crew_dispatched',
   Resolved: 'resolved',
   'Duplicate / Closed': 'duplicate_closed',
+  Rejected: 'duplicate_closed',
 };
 
 function categoryId(value: string): CategoryId {
@@ -29,6 +32,7 @@ export function toFeedReport(
   const minutesAgo = Math.max(0, Math.floor((Date.now() - new Date(row.created_at).getTime()) / 60000));
   return {
     id: row.id,
+    ticketCode: row.ticket_code,
     category: categoryId(row.category),
     barangay: barangayName,
     title: row.title,
