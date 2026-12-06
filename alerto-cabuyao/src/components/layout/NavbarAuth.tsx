@@ -5,7 +5,10 @@ import { buttonClass } from "@/components/ui/Button";
 import { UserMenu } from "./UserMenu";
 
 function menuLinksFor(role: Role): { href: string; label: string }[] {
-  const links = [{ href: "/my-reports", label: "My reports" }];
+  const links = [
+    { href: "/my-reports", label: "My reports" },
+    { href: "/profile", label: "Profile" },
+  ];
   if (role === "responder" || role === "admin") links.push({ href: "/responder", label: "Field queue" });
   if (role === "admin") {
     links.push({ href: "/admin", label: "Overview" });

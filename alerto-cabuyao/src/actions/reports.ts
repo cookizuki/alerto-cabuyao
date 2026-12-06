@@ -40,7 +40,11 @@ export async function createReport(input: unknown, photoPath: string): Promise<C
     })
     .select('ticket_code')
     .single();
-
+  
+  if (error?.message.startsWith('Report limit reached')) {
+    return { ok: false, error: error.message };
+  }
+  
   if (error || !data) {
     return {
       ok: false,

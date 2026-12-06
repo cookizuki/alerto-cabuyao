@@ -59,13 +59,17 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 
+  if (formData.get('privacy') !== 'on') {
+    return { error: 'Please accept the Privacy Notice to create an account.' };
+  }
+
   const { fullName, email, phone, password } = parsed.data;
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      data: { full_name: fullName, phone },
+      data: { full_name: fullName, phone, privacy_accepted_at: new Date().toISOString() },
       emailRedirectTo: `${await siteOrigin()}/auth/callback`,
     },
   });
