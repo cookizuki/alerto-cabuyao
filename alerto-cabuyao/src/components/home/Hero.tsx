@@ -22,7 +22,7 @@ export function Hero({ reports = [] }: { reports?: readonly HazardReport[] }) {
   const spotlightCategory = spotlight ? getCategory(spotlight.category) : null;
 
   return (
-    <section className="relative left-1/2 -mt-5 w-screen -translate-x-1/2 overflow-hidden bg-slate-950 py-8 text-white shadow-xl md:-mt-8 md:py-12">
+    <section className="relative left-1/2 -mt-5 w-screen -translate-x-1/2 overflow-hidden bg-slate-950 py-8 text-white shadow-xl dark:border-b dark:border-line md:-mt-8 md:py-12">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-crimson/25 blur-3xl"

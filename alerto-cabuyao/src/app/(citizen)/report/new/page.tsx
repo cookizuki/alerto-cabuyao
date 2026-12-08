@@ -13,8 +13,8 @@ export default async function NewReportPage() {
   return (
     <div className="mx-auto w-full max-w-[720px] space-y-6">
       <div className="space-y-1">
-        <h1 className="text-xl font-extrabold text-slate-900 md:text-2xl">Report a hazard</h1>
-        <p className="text-sm text-slate-600">
+        <h1 className="text-xl font-extrabold text-ink md:text-2xl">Report a hazard</h1>
+        <p className="text-sm text-muted">
           Broken streetlights, open drainage, potholes, fallen wires, blocked sidewalks, and
           damaged public property in Cabuyao.
         </p>

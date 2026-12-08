@@ -7,6 +7,7 @@ import { Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { LiveIndicator } from "./LiveIndicator";
+import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/cn";
 
 const LINKS = [
@@ -57,6 +58,7 @@ export function Navbar({ authSlot }: { authSlot?: ReactNode }) {
           <div className="hidden xl:block">
             <LiveIndicator />
           </div>
+          <ThemeToggle />
           {authSlot}
           <div className="hidden lg:block">
             <ButtonLink href="/report/new">

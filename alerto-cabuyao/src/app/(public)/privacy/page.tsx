@@ -65,7 +65,7 @@ export default function PrivacyPage() {
         <section key={s.title} className="space-y-2">
           <h2 className="text-lg font-bold text-ink">{s.title}</h2>
           {s.body.map((p) => (
-            <p key={p} className="text-sm leading-relaxed text-slate-700">
+            <p key={p} className="text-sm leading-relaxed text-muted">
               {p}
             </p>
           ))}
