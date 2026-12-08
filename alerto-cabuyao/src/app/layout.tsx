@@ -6,6 +6,7 @@ import { EmergencyBanner } from "@/components/layout/EmergencyBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { NavbarAuth } from "@/components/layout/NavbarAuth";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { Footer } from "@/components/layout/Footer";
 import { ToastProvider } from "@/components/ui/Toast";
 import { ServiceWorkerRegister } from "@/components/layout/ServiceWorkerRegister";
 
@@ -43,15 +44,16 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-dvh">
+      <body className="flex min-h-dvh flex-col">
         <ToastProvider>
           <div className="sticky top-0 z-50">
             <EmergencyBanner />
             <Navbar authSlot={<NavbarAuth />} />
           </div>
-          <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-5 md:px-6 md:pb-12 md:pt-8">
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-10 pt-5 md:px-6 md:pb-12 md:pt-8">
             {children}
           </main>
+          <Footer />
           <BottomNav />
           <ServiceWorkerRegister />
         </ToastProvider>
