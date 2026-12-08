@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <EmergencyBanner />
             <Navbar authSlot={<NavbarAuth />} />
           </div>
-          <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-10 pt-5 md:px-6 md:pb-12 md:pt-8">
+          <main className="w-full flex-1 px-4 pb-10 pt-5 md:px-8 md:pb-12 md:pt-8 lg:px-12">
             {children}
           </main>
           <Footer />

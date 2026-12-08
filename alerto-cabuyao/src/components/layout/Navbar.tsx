@@ -21,7 +21,7 @@ export function Navbar({ authSlot }: { authSlot?: ReactNode }) {
 
   return (
     <header className="border-b border-line bg-surface/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 md:px-6">
+      <div className="flex w-full items-center justify-between gap-3 px-4 py-3 md:px-8 lg:px-12">
         <div className="flex items-center gap-6 lg:gap-8">
           <Link href="/" aria-label="Alerto-Cabuyao home" className="shrink-0">
             <Image

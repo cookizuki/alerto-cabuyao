@@ -32,7 +32,7 @@ export function Hero({ reports = [] }: { reports?: readonly HazardReport[] }) {
         className="pointer-events-none absolute -bottom-28 left-1/3 size-72 rounded-full bg-crimson/10 blur-3xl"
       />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 md:px-6 lg:grid-cols-[1.25fr_1fr]">
+      <div className="relative grid w-full items-center gap-8 px-4 md:px-8 lg:grid-cols-[1.25fr_1fr] lg:px-12">
         <div className="space-y-4">
           <span className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-300">
             <span aria-hidden className="size-2 rounded-full bg-emerald-400 animate-pulse" />

@@ -32,7 +32,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-surface pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 md:grid-cols-[1.4fr_repeat(3,1fr)] md:px-6 md:py-12">
+      <div className="grid w-full gap-10 px-4 py-10 md:grid-cols-[1.4fr_repeat(3,1fr)] md:px-8 md:py-12 lg:px-12">
         <div className="space-y-4">
           <Link href="/" aria-label="Alerto-Cabuyao home" className="inline-block">
             <Image
@@ -85,7 +85,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-5 text-xs text-muted md:flex-row md:items-center md:justify-between md:px-6">
+        <div className="flex w-full flex-col gap-1 px-4 py-5 text-xs text-muted md:flex-row md:items-center md:justify-between md:px-8 lg:px-12">
           <p>&copy; {year} Alerto-Cabuyao. All rights reserved.</p>
           <p>
             University of Cabuyao &middot; College of Computing Studies &middot; City of Cabuyao I.H.E.L.P.

@@ -4,7 +4,7 @@ import { PhoneCall } from "lucide-react";
 export function EmergencyBanner() {
   return (
     <div className="border-b border-crimson-border bg-crimson-soft">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-xs text-crimson md:px-6">
+      <div className="flex w-full items-center justify-between gap-3 px-4 py-1.5 text-xs text-crimson md:px-8 lg:px-12">
         <p className="flex min-w-0 items-center gap-1.5 font-medium">
           <PhoneCall aria-hidden className="size-3.5 shrink-0" />
           <span>

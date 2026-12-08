@@ -31,11 +31,18 @@ export interface HazardReport {
   confirmedByMe: boolean;
 }
 
+export type HotlineGroup = "emergency" | "health_utilities" | "barangay";
+
 export interface Hotline {
   id: string;
   unit: string;
   note: string;
+  group: HotlineGroup;
   /** Set to the real number once verified with the LGU. While null, `fallback` is shown. */
   number: string | null;
+  /** Optional second phone number (e.g. alternate mobile line). */
+  secondaryNumber?: string | null;
+  /** Optional raw number to dial when `number` includes extra text like "loc. 303". */
+  dialNumber?: string | null;
   fallback: string;
 }
