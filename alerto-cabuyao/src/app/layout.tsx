@@ -44,13 +44,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col overflow-x-clip">
         <ToastProvider>
           <div className="sticky top-0 z-50">
             <EmergencyBanner />
             <Navbar authSlot={<NavbarAuth />} />
           </div>
-          <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-10 pt-5 md:px-6 md:pb-12 md:pt-8">
+          <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-10 pt-5 md:px-6 md:pb-12 md:pt-8">
             {children}
           </main>
           <Footer />

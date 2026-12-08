@@ -16,7 +16,7 @@ export function ReportCard({
   const category = getCategory(report.category);
 
   return (
-    <article className="relative flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-crimson-border">
+    <article className="relative flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-border hover:shadow-md">
       <div className="flex items-start gap-3">
         <Image
           src={category.icon}

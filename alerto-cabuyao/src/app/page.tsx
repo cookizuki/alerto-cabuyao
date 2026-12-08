@@ -12,7 +12,7 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-8">
-      <Hero />
+      <Hero reports={reports} />
       <HomeFeed initialReports={reports} userId={userId} />
     </div>
   );
