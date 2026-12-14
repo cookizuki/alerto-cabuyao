@@ -39,12 +39,12 @@ export function QueueView({ rows, barangays, basePath, initialBarangay }: Props)
     <div className="space-y-4">
       <FilterBar value={filters} onChange={setFilters} barangays={barangays} openOnly />
 
-      <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+      <p className="font-mono text-xs uppercase tracking-widest text-muted">
         {visible.length} of {rows.length} open tickets
       </p>
 
       {visible.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-zinc-800 p-6 text-center text-sm text-zinc-500">
+        <p className="rounded-2xl border border-dashed border-line bg-surface p-6 text-center text-sm text-muted">
           No open tickets match these filters.
         </p>
       ) : (
@@ -53,14 +53,14 @@ export function QueueView({ rows, barangays, basePath, initialBarangay }: Props)
             <li key={r.id}>
               <Link
                 href={`${basePath}/${r.id}`}
-                className="block space-y-2 rounded-lg border border-zinc-800 bg-zinc-950 p-4 transition hover:border-zinc-600"
+                className="block space-y-2 rounded-2xl border border-line bg-surface p-4 shadow-card transition hover:border-crimson-border"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-xs text-zinc-500">{r.ticket_code}</span>
-                  <span className="text-xs text-zinc-600">{formatAge(Number(r.age_hours))}</span>
+                  <span className="font-mono text-xs text-muted">{r.ticket_code}</span>
+                  <span className="text-xs text-muted">{formatAge(Number(r.age_hours))}</span>
                 </div>
-                <p className="text-base text-zinc-100">{r.title}</p>
-                <p className="text-sm text-zinc-500">
+                <p className="text-base font-semibold text-ink">{r.title}</p>
+                <p className="text-sm text-muted">
                   {r.category} / {r.barangay_name}
                   {r.assigned_crew ? ` / ${r.assigned_crew}` : ''}
                 </p>
@@ -68,7 +68,7 @@ export function QueueView({ rows, barangays, basePath, initialBarangay }: Props)
                   <StatusBadge status={r.status} />
                   <UrgencyBadge urgency={r.urgency} />
                   {Number(r.duplicate_count) > 0 && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 px-2.5 py-1 text-xs text-zinc-300">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-subtle px-2.5 py-1 text-xs text-ink">
                       <Copy className="h-3 w-3" aria-hidden />
                       {Number(r.duplicate_count)} merged
                     </span>

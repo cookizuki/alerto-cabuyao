@@ -12,9 +12,9 @@ export function BeforeAfterPhotos({
         <img
           src={beforeUrl}
           alt="The hazard as first reported"
-          className="aspect-[4/3] w-full rounded-lg border border-zinc-800 object-cover"
+          className="aspect-[4/3] w-full rounded-lg border border-line object-cover"
         />
-        <figcaption className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+        <figcaption className="font-mono text-xs uppercase tracking-widest text-muted">
           Before
         </figcaption>
       </figure>
@@ -24,14 +24,14 @@ export function BeforeAfterPhotos({
           <img
             src={afterUrl}
             alt="The same location after the repair"
-            className="aspect-[4/3] w-full rounded-lg border border-zinc-800 object-cover"
+            className="aspect-[4/3] w-full rounded-lg border border-line object-cover"
           />
         ) : (
-          <div className="flex aspect-[4/3] w-full items-center justify-center rounded-lg border border-dashed border-zinc-800 px-4 text-center text-sm text-zinc-600">
+          <div className="flex aspect-[4/3] w-full items-center justify-center rounded-lg border border-dashed border-line bg-subtle px-4 text-center text-sm text-muted">
             The after-repair photo appears here once the crew finishes the job.
           </div>
         )}
-        <figcaption className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+        <figcaption className="font-mono text-xs uppercase tracking-widest text-muted">
           After repair
         </figcaption>
       </figure>

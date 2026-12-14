@@ -18,7 +18,7 @@ type Props = {
 };
 
 const selectClass =
-  'h-12 w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-sm text-zinc-100 focus:border-zinc-500 focus:outline-none disabled:opacity-50';
+  'h-12 w-full rounded-xl border border-line bg-subtle px-3 text-sm text-ink focus:border-crimson focus:outline-none disabled:opacity-50';
 
 export function UserRow(props: Props) {
   const [role, setRole] = useState<Role>(props.initialRole);
@@ -39,18 +39,18 @@ export function UserRow(props: Props) {
   }
 
   return (
-    <li className="space-y-3 rounded-lg border border-zinc-800 bg-zinc-950 p-4">
+    <li className="space-y-3 rounded-2xl border border-line bg-surface p-4 shadow-card">
       <div>
-        <p className="text-base text-zinc-100">
+        <p className="text-base font-semibold text-ink">
           {props.fullName}
-          {props.isSelf && <span className="ml-2 font-mono text-xs text-zinc-500">YOU</span>}
+          {props.isSelf && <span className="ml-2 font-mono text-xs text-muted">YOU</span>}
         </p>
-        {props.email && <p className="text-sm text-zinc-500">{props.email}</p>}
+        {props.email && <p className="text-sm text-muted">{props.email}</p>}
       </div>
 
       <div className="grid gap-2 sm:grid-cols-3">
         <label className="space-y-1">
-          <span className="text-xs text-zinc-500">Role</span>
+          <span className="text-xs text-muted">Role</span>
           <select
             value={role}
             onChange={(e) => setRole(e.target.value as Role)}
@@ -63,7 +63,7 @@ export function UserRow(props: Props) {
         </label>
 
         <label className="space-y-1">
-          <span className="text-xs text-zinc-500">Responder barangay</span>
+          <span className="text-xs text-muted">Responder barangay</span>
           <select
             value={barangayId ?? ''}
             onChange={(e) => setBarangayId(e.target.value ? Number(e.target.value) : null)}
@@ -79,12 +79,12 @@ export function UserRow(props: Props) {
           </select>
         </label>
 
-        <label className="flex min-h-12 items-end gap-3 pb-3 text-sm text-zinc-200">
+        <label className="flex min-h-12 items-end gap-3 pb-3 text-sm text-ink">
           <input
             type="checkbox"
             checked={active}
             onChange={(e) => setActive(e.target.checked)}
-            className="h-5 w-5 accent-zinc-100"
+            className="h-5 w-5 accent-crimson"
           />
           Account active
         </label>
@@ -95,14 +95,14 @@ export function UserRow(props: Props) {
           type="button"
           onClick={save}
           disabled={pending}
-          className="flex h-12 items-center justify-center gap-2 rounded-lg bg-zinc-100 px-6 text-sm font-medium text-zinc-950 transition hover:bg-white disabled:opacity-60"
+          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-crimson px-6 text-sm font-bold text-white transition hover:bg-crimson-dark disabled:opacity-60"
         >
           {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
           Save
         </button>
-        {message && <span className="text-sm text-zinc-400">{message}</span>}
+        {message && <span className="text-sm text-muted">{message}</span>}
         {error && (
-          <span role="alert" className="text-sm text-zinc-100">
+          <span role="alert" className="text-sm font-medium text-crimson">
             {error}
           </span>
         )}

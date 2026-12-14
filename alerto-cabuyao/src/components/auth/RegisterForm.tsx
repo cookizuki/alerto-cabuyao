@@ -48,10 +48,10 @@ export function RegisterForm() {
       <div className="space-y-1.5">
         <label htmlFor="password" className={authLabelClass}>Password</label>
         <input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required className={authInputClass} />
-        <p className="text-xs text-slate-500">At least 8 characters.</p>
+        <p className="text-xs text-muted">At least 8 characters.</p>
       </div>
 
-      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm text-slate-700">
+      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm text-ink">
         <input type="checkbox" name="privacy" required className="mt-0.5 size-5 accent-[#D31135]" />
         <span>
           I have read the{' '}
@@ -84,7 +84,7 @@ export function RegisterForm() {
         {pending ? 'Creating account' : 'Create account'}
       </button>
 
-      <p className="text-center text-sm text-slate-500">
+      <p className="text-center text-sm text-muted">
         Already registered?{' '}
         <Link href="/login" className={authLinkClass}>
           Sign in

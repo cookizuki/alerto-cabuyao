@@ -8,12 +8,12 @@ export function BreakdownBars({ rows }: { rows: Row[] }) {
       {rows.map((r) => (
         <li key={r.label} className="space-y-1.5">
           <div className="flex items-baseline justify-between gap-3 text-sm">
-            <span className="text-zinc-200">{r.label}</span>
-            <span className="font-mono text-zinc-50">{r.total}</span>
+            <span className="text-ink">{r.label}</span>
+            <span className="font-mono font-semibold text-ink">{r.total}</span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-900" aria-hidden>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-subtle" aria-hidden>
             <div
-              className="h-full rounded-full bg-zinc-200"
+              className="h-full rounded-full bg-crimson"
               style={{ width: `${(r.total / max) * 100}%`, backgroundColor: r.color }}
             />
           </div>

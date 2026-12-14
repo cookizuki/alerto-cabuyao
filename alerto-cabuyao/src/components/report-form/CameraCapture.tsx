@@ -78,13 +78,13 @@ export function CameraCapture({ file, onChange, disabled }: Props) {
           type="button"
           disabled={disabled}
           onClick={() => inputRef.current?.click()}
-          className="flex h-44 w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 px-4 text-center transition-colors hover:border-crimson hover:bg-crimson-soft/40 disabled:opacity-60"
+          className="flex h-44 w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line bg-subtle px-4 text-center transition-colors hover:border-crimson hover:bg-crimson-soft/40 disabled:opacity-60"
         >
           <span className="flex size-12 items-center justify-center rounded-full bg-crimson-soft text-crimson">
             <Camera className="size-6" aria-hidden />
           </span>
-          <span className="text-base font-semibold text-slate-800">Take a photo of the hazard</span>
-          <span className="text-sm text-slate-600">Opens your camera on a phone</span>
+          <span className="text-base font-semibold text-ink">Take a photo of the hazard</span>
+          <span className="text-sm text-muted">Opens your camera on a phone</span>
         </button>
       )}
 

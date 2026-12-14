@@ -6,9 +6,9 @@ import { PIPELINE } from '@/lib/domain/status';
 import type { ReportFilters } from '@/lib/domain/report-types';
 
 const selectClass =
-  'min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm font-medium text-ink focus:border-crimson focus:outline-none focus:ring-2 focus:ring-crimson/20';
+  'min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm font-medium text-ink focus:border-crimson focus:outline-none focus:ring-2 focus:ring-crimson/20';
 
-const labelClass = 'text-xs font-semibold text-slate-600';
+const labelClass = 'text-xs font-semibold text-muted';
 
 type Props = {
   value: ReportFilters;

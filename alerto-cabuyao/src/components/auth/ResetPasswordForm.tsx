@@ -13,7 +13,7 @@ export function ResetPasswordForm() {
       <div className="space-y-1.5">
         <label htmlFor="password" className={authLabelClass}>New password</label>
         <input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required className={authInputClass} />
-        <p className="text-xs text-slate-500">At least 8 characters.</p>
+        <p className="text-xs text-muted">At least 8 characters.</p>
       </div>
 
       <div className="space-y-1.5">

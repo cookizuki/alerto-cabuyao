@@ -35,11 +35,11 @@ export function VerifyPanel({ reportId, category: initialCategory, urgency: init
       description="Confirm the hazard is real and correct the type or urgency if the report got it wrong."
     >
       <label className="block space-y-1.5">
-        <span className="text-sm text-zinc-400">Hazard type</span>
+        <span className="text-sm font-medium text-ink">Hazard type</span>
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value as HazardCategory)}
-          className="h-12 w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 text-base text-zinc-100 focus:border-zinc-500 focus:outline-none"
+          className="h-12 w-full rounded-xl border border-line bg-subtle px-3 text-base text-ink focus:border-crimson focus:outline-none"
         >
           {CATEGORIES.map((c) => (
             <option key={c.value} value={c.value}>
@@ -50,7 +50,7 @@ export function VerifyPanel({ reportId, category: initialCategory, urgency: init
       </label>
 
       <div className="space-y-1.5">
-        <span className="text-sm text-zinc-400">Urgency</span>
+        <span className="text-sm font-medium text-ink">Urgency</span>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Urgency">
           {URGENCY_LEVELS.map((u) => (
             <button
@@ -59,10 +59,10 @@ export function VerifyPanel({ reportId, category: initialCategory, urgency: init
               role="radio"
               aria-checked={urgency === u.value}
               onClick={() => setUrgency(u.value)}
-              className={`flex h-12 items-center justify-center gap-2 rounded-lg border text-sm transition ${
+              className={`flex h-12 items-center justify-center gap-2 rounded-xl border text-sm font-medium transition ${
                 urgency === u.value
-                  ? 'border-zinc-100 bg-zinc-900 text-zinc-50'
-                  : 'border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-600'
+                  ? 'border-crimson bg-crimson-soft text-crimson'
+                  : 'border-line bg-surface text-ink hover:border-crimson-border'
               }`}
             >
               <span className={`h-2.5 w-2.5 rounded-full ${u.dot}`} aria-hidden />
@@ -73,7 +73,7 @@ export function VerifyPanel({ reportId, category: initialCategory, urgency: init
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-zinc-100">
+        <p role="alert" className="text-sm font-medium text-crimson">
           {error}
         </p>
       )}
@@ -82,7 +82,7 @@ export function VerifyPanel({ reportId, category: initialCategory, urgency: init
         type="button"
         onClick={submit}
         disabled={pending}
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-zinc-100 text-base font-medium text-zinc-950 transition hover:bg-white disabled:opacity-60"
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-crimson text-base font-bold text-white transition hover:bg-crimson-dark disabled:opacity-60"
       >
         {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
         Confirm hazard on site

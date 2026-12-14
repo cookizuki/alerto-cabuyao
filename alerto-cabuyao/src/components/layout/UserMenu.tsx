@@ -58,7 +58,7 @@ export function UserMenu({ fullName, email, role, links }: Props) {
         aria-expanded={open}
         aria-label="Account menu"
         onClick={() => setOpen((v) => !v)}
-        className="flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-white py-1 pl-1 pr-2.5 text-ink transition-colors hover:border-crimson-border"
+        className="flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface py-1 pl-1 pr-2.5 text-ink transition-colors hover:border-crimson-border"
       >
         <span className="flex size-8 items-center justify-center rounded-full bg-crimson text-sm font-bold text-white">
           {initial}
@@ -69,7 +69,7 @@ export function UserMenu({ fullName, email, role, links }: Props) {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-[60] mt-2 w-64 rounded-2xl border border-line bg-white p-2 shadow-xl"
+          className="absolute right-0 top-full z-[60] mt-2 w-64 rounded-2xl border border-line bg-surface p-2 shadow-xl"
         >
           <div className="space-y-1 border-b border-line px-3 pb-3 pt-2">
             <p className="truncate text-sm font-bold text-ink">{fullName}</p>

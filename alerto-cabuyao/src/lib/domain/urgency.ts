@@ -18,7 +18,7 @@ export const URGENCY_LEVELS: {
     dot: 'bg-green-500',
     color: '#22c55e',
     edge: 'border-l-green-500',
-    tint: 'border-green-500 bg-green-50',
+    tint: 'border-green-500 bg-green-50 dark:bg-green-500/15',
   },
   {
     value: 'Moderate',
@@ -26,7 +26,7 @@ export const URGENCY_LEVELS: {
     dot: 'bg-amber-500',
     color: '#f59e0b',
     edge: 'border-l-amber-500',
-    tint: 'border-amber-500 bg-amber-50',
+    tint: 'border-amber-500 bg-amber-50 dark:bg-amber-500/15',
   },
   {
     value: 'High',
@@ -34,7 +34,7 @@ export const URGENCY_LEVELS: {
     dot: 'bg-orange-500',
     color: '#f97316',
     edge: 'border-l-orange-500',
-    tint: 'border-orange-500 bg-orange-50',
+    tint: 'border-orange-500 bg-orange-50 dark:bg-orange-500/15',
   },
   {
     value: 'Critical',
@@ -42,7 +42,7 @@ export const URGENCY_LEVELS: {
     dot: 'bg-red-600',
     color: '#dc2626',
     edge: 'border-l-red-600',
-    tint: 'border-red-600 bg-red-50',
+    tint: 'border-red-600 bg-red-50 dark:bg-red-500/15',
   },
 ];
 

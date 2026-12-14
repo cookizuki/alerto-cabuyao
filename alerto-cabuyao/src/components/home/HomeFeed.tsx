@@ -138,7 +138,7 @@ export function HomeFeed({
                   "min-h-11 shrink-0 rounded-full border px-4 text-xs font-semibold transition-colors md:min-h-9",
                   active
                     ? "border-crimson bg-crimson text-white"
-                    : "border-line bg-surface text-muted hover:border-slate-300",
+                    : "border-line bg-surface text-muted hover:border-muted",
                 )}
               >
                 {s === "all" ? "All" : STATUS_LABEL[s]}

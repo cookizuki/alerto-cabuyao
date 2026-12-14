@@ -8,14 +8,14 @@ export function TicketCard({ report, barangayName }: { report: MapReport; barang
   return (
     <Link
       href={`/reports/${report.ticket_code}`}
-      className="block space-y-2 rounded-lg border border-zinc-800 bg-zinc-950 p-4 transition hover:border-zinc-600"
+      className="block space-y-2 rounded-2xl border border-line bg-surface p-4 shadow-card transition hover:border-crimson-border"
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="font-mono text-xs text-zinc-500">{report.ticket_code}</span>
-        <span className="text-xs text-zinc-600">{formatDateTime(report.created_at)}</span>
+        <span className="font-mono text-xs text-muted">{report.ticket_code}</span>
+        <span className="text-xs text-muted">{formatDateTime(report.created_at)}</span>
       </div>
-      <p className="text-base text-zinc-100">{report.title}</p>
-      <p className="text-sm text-zinc-500">
+      <p className="text-base font-semibold text-ink">{report.title}</p>
+      <p className="text-sm text-muted">
         {report.category}
         {barangayName ? ` / ${barangayName}` : ''}
       </p>

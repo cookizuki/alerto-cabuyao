@@ -40,7 +40,7 @@ export function Footer() {
               alt="Alerto-Cabuyao"
               width={2034}
               height={582}
-              className="h-9 w-auto"
+              className="h-9 w-auto dark:rounded-lg dark:bg-white/95 dark:px-1.5 dark:py-0.5"
             />
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-muted">

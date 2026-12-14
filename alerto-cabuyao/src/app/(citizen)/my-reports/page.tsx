@@ -19,8 +19,8 @@ export default async function MyReportsPage() {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold text-zinc-50">My reports</h1>
-        <p className="text-sm text-zinc-400">
+        <h1 className="text-2xl font-extrabold text-ink">My reports</h1>
+        <p className="text-sm text-muted">
           Tickets you filed. Status changes show up here as soon as a responder or the city
           updates them.
         </p>

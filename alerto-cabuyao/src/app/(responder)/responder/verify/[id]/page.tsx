@@ -26,7 +26,7 @@ export default async function VerifyTicketPage({ params }: { params: Promise<{ i
     <div className="mx-auto max-w-2xl space-y-6">
       <Link
         href="/responder"
-        className="inline-flex h-11 items-center gap-1 text-sm text-zinc-400 transition hover:text-zinc-100"
+        className="inline-flex h-11 items-center gap-1 text-sm text-muted transition hover:text-ink"
       >
         <ChevronLeft className="h-4 w-4" aria-hidden />
         Field queue

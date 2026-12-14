@@ -26,18 +26,18 @@ export default async function AdminOverviewPage() {
   return (
     <div className="space-y-8">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold text-zinc-50">Overview</h1>
-        <p className="text-sm text-zinc-400">Tickets by stage right now.</p>
+        <h1 className="text-2xl font-extrabold text-ink">Overview</h1>
+        <p className="text-sm text-muted">Tickets by stage right now.</p>
       </div>
 
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {counts.map(({ status, count }) => (
-          <li key={status} className="space-y-1 rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-            <p className="flex items-center gap-2 text-xs text-zinc-400">
+          <li key={status} className="space-y-1 rounded-2xl border border-line bg-surface p-4 shadow-card">
+            <p className="flex items-center gap-2 text-xs text-muted">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: STATUS_COLOR[status] }} aria-hidden />
               {status}
             </p>
-            <p className="font-mono text-3xl text-zinc-50">{count}</p>
+            <p className="font-mono text-3xl font-bold text-ink">{count}</p>
           </li>
         ))}
       </ul>
@@ -47,10 +47,10 @@ export default async function AdminOverviewPage() {
           <Link
             key={l.href}
             href={l.href}
-            className="rounded-lg border border-zinc-800 bg-zinc-950 p-4 transition hover:border-zinc-600"
+            className="rounded-2xl border border-line bg-surface p-4 shadow-card transition hover:border-crimson-border"
           >
-            <p className="text-base text-zinc-100">{l.title}</p>
-            <p className="text-sm text-zinc-500">{l.note}</p>
+            <p className="text-base font-bold text-ink">{l.title}</p>
+            <p className="text-sm text-muted">{l.note}</p>
           </Link>
         ))}
       </div>

@@ -16,7 +16,7 @@ export function MapLegend() {
         type="button"
         onClick={() => setOpen(true)}
         aria-expanded={false}
-        className="absolute bottom-4 left-3 z-[1000] flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white/95 px-3 text-xs font-semibold text-ink shadow-card backdrop-blur-sm hover:border-crimson-border"
+        className="absolute bottom-4 left-3 z-[1000] flex min-h-11 items-center gap-2 rounded-xl border border-line bg-surface/95 px-3 text-xs font-semibold text-ink shadow-card backdrop-blur-sm hover:border-crimson-border"
       >
         <Layers aria-hidden className="size-4 text-crimson" />
         Legend
@@ -25,7 +25,7 @@ export function MapLegend() {
   }
 
   return (
-    <div className="absolute bottom-4 left-3 z-[1000] w-[13.5rem] rounded-2xl border border-line bg-white/95 p-3 text-xs text-slate-600 shadow-card backdrop-blur-sm">
+    <div className="absolute bottom-4 left-3 z-[1000] w-[13.5rem] rounded-2xl border border-line bg-surface/95 p-3 text-xs text-muted shadow-card backdrop-blur-sm">
       <div className="mb-2 flex items-center justify-between">
         <p className="text-xs font-bold text-ink">Legend</p>
         <button
@@ -38,7 +38,7 @@ export function MapLegend() {
         </button>
       </div>
 
-      <p className="mb-1 font-semibold text-slate-500">Pin fill is urgency</p>
+      <p className="mb-1 font-semibold text-muted">Pin fill is urgency</p>
       <ul className="mb-3 grid grid-cols-2 gap-x-2 gap-y-1">
         {URGENCY_LEVELS.map((u) => (
           <li key={u.value} className="flex items-center gap-1.5">
@@ -48,12 +48,12 @@ export function MapLegend() {
         ))}
       </ul>
 
-      <p className="mb-1 font-semibold text-slate-500">Pin outline is status</p>
+      <p className="mb-1 font-semibold text-muted">Pin outline is status</p>
       <ul className="grid grid-cols-1 gap-y-1">
         {PIPELINE.map((s) => (
           <li key={s} className="flex items-center gap-1.5">
             <span
-              className="size-2.5 rounded-full border-2 bg-white"
+              className="size-2.5 rounded-full border-2 bg-surface"
               style={{ borderColor: STATUS_COLOR[s] }}
               aria-hidden
             />

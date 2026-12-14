@@ -8,10 +8,10 @@ export function PanelShell({
   children: React.ReactNode;
 }) {
   return (
-    <section className="space-y-4 rounded-lg border border-zinc-700 bg-zinc-900/60 p-4">
+    <section className="space-y-4 rounded-2xl border border-line bg-surface p-4 shadow-card">
       <div className="space-y-1">
-        <h2 className="text-base font-medium text-zinc-50">{title}</h2>
-        {description && <p className="text-sm text-zinc-400">{description}</p>}
+        <h2 className="text-base font-bold text-ink">{title}</h2>
+        {description && <p className="text-sm text-muted">{description}</p>}
       </div>
       {children}
     </section>
@@ -20,7 +20,7 @@ export function PanelShell({
 
 export function PanelNotice({ children }: { children: React.ReactNode }) {
   return (
-    <p className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300">
+    <p className="rounded-xl border border-line bg-subtle px-3 py-2 text-sm text-ink">
       {children}
     </p>
   );

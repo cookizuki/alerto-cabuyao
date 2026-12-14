@@ -35,10 +35,10 @@ export function MergePanel({ reportId, nearby }: { reportId: string; nearby: Nea
       ) : (
         <ul className="space-y-2">
           {nearby.map((n) => (
-            <li key={n.id} className="space-y-2 rounded-lg border border-zinc-800 bg-zinc-950 p-3">
-              <p className="font-mono text-xs text-zinc-500">{n.ticket_code}</p>
-              <p className="text-sm text-zinc-100">{n.title}</p>
-              <p className="text-xs text-zinc-500">
+            <li key={n.id} className="space-y-2 rounded-xl border border-line bg-subtle p-3">
+              <p className="font-mono text-xs text-muted">{n.ticket_code}</p>
+              <p className="text-sm font-medium text-ink">{n.title}</p>
+              <p className="text-xs text-muted">
                 {Math.round(n.distance_m)} m away / {n.status} / {n.urgency} urgency
               </p>
               {confirmId === n.id ? (
@@ -47,7 +47,7 @@ export function MergePanel({ reportId, nearby }: { reportId: string; nearby: Nea
                     type="button"
                     onClick={() => setConfirmId(null)}
                     disabled={pendingId !== null}
-                    className="h-12 rounded-lg border border-zinc-700 text-sm text-zinc-100 transition hover:border-zinc-500 disabled:opacity-60"
+                    className="h-12 rounded-xl border border-line bg-surface text-sm font-medium text-ink transition hover:border-crimson-border disabled:opacity-60"
                   >
                     Cancel
                   </button>
@@ -55,7 +55,7 @@ export function MergePanel({ reportId, nearby }: { reportId: string; nearby: Nea
                     type="button"
                     onClick={() => merge(n.id)}
                     disabled={pendingId !== null}
-                    className="flex h-12 items-center justify-center gap-2 rounded-lg bg-zinc-100 text-sm font-medium text-zinc-950 transition hover:bg-white disabled:opacity-60"
+                    className="flex h-12 items-center justify-center gap-2 rounded-xl bg-crimson text-sm font-bold text-white transition hover:bg-crimson-dark disabled:opacity-60"
                   >
                     {pendingId === n.id && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
                     Confirm merge
@@ -65,7 +65,7 @@ export function MergePanel({ reportId, nearby }: { reportId: string; nearby: Nea
                 <button
                   type="button"
                   onClick={() => setConfirmId(n.id)}
-                  className="h-12 w-full rounded-lg border border-zinc-700 text-sm text-zinc-100 transition hover:border-zinc-500"
+                  className="h-12 w-full rounded-xl border border-line bg-surface text-sm font-medium text-ink transition hover:border-crimson-border"
                 >
                   This ticket is a duplicate of {n.ticket_code}
                 </button>
@@ -76,7 +76,7 @@ export function MergePanel({ reportId, nearby }: { reportId: string; nearby: Nea
       )}
 
       {error && (
-        <p role="alert" className="text-sm text-zinc-100">
+        <p role="alert" className="text-sm font-medium text-crimson">
           {error}
         </p>
       )}

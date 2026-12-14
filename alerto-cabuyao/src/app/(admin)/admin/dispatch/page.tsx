@@ -17,8 +17,8 @@ export default async function DispatchQueuePage() {
     <div className="space-y-6">
       <QueueLiveRefresh />
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold text-zinc-50">Dispatch queue</h1>
-        <p className="text-sm text-zinc-400">
+        <h1 className="text-2xl font-extrabold text-ink">Dispatch queue</h1>
+        <p className="text-sm text-muted">
           Open tickets with merged duplicates already removed. Most urgent first, then oldest.
         </p>
       </div>

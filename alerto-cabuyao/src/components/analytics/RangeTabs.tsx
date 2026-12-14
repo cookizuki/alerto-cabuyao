@@ -10,10 +10,10 @@ export function RangeTabs({ active }: { active: RangeKey }) {
           key={r.key}
           href={r.key === 'all' ? '/admin/analytics' : `/admin/analytics?range=${r.key}`}
           aria-current={r.key === active ? 'page' : undefined}
-          className={`flex h-11 shrink-0 items-center rounded-lg border px-4 text-sm transition ${
+          className={`flex h-11 shrink-0 items-center rounded-xl border px-4 text-sm font-medium transition ${
             r.key === active
-              ? 'border-zinc-100 bg-zinc-900 text-zinc-50'
-              : 'border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-100'
+              ? 'border-crimson bg-crimson text-white'
+              : 'border-line bg-surface text-muted hover:border-crimson-border hover:text-ink'
           }`}
         >
           {r.label}

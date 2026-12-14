@@ -22,11 +22,11 @@ export function MyReportsList({ initial, userId, barangays }: Props) {
 
   if (sorted.length === 0) {
     return (
-      <div className="space-y-4 rounded-lg border border-dashed border-zinc-800 p-6 text-center">
-        <p className="text-sm text-zinc-400">You haven't filed a report yet.</p>
+      <div className="space-y-4 rounded-2xl border border-dashed border-line bg-surface p-6 text-center">
+        <p className="text-sm text-muted">You haven&apos;t filed a report yet.</p>
         <Link
           href="/report/new"
-          className="inline-flex h-12 items-center rounded-lg bg-zinc-100 px-6 text-base font-medium text-zinc-950 transition hover:bg-white"
+          className="inline-flex h-12 items-center rounded-xl bg-crimson px-6 text-base font-bold text-white transition hover:bg-crimson-dark"
         >
           Report a hazard
         </Link>
@@ -36,9 +36,9 @@ export function MyReportsList({ initial, userId, barangays }: Props) {
 
   return (
     <div className="space-y-3">
-      <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-zinc-500">
+      <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted">
         <span
-          className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-emerald-400' : 'bg-zinc-600'}`}
+          className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-emerald-500' : 'bg-muted/50'}`}
           aria-hidden
         />
         {live ? 'Live' : 'Connecting'}

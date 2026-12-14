@@ -43,7 +43,7 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
         {pending ? 'Signing in' : 'Sign in'}
       </button>
 
-      <p className="text-center text-sm text-slate-500">
+      <p className="text-center text-sm text-muted">
         No account yet?{' '}
         <Link href="/register" className={authLinkClass}>
           Register

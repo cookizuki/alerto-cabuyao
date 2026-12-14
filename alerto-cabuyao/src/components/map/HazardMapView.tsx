@@ -32,14 +32,14 @@ export function HazardMapView({ initial, barangays }: Props) {
         </span>
         <span className="flex items-center gap-2">
           <span
-            className={`size-2 rounded-full ${live ? 'bg-emerald-500' : 'bg-slate-300'}`}
+            className={`size-2 rounded-full ${live ? 'bg-emerald-500' : 'bg-muted/40'}`}
             aria-hidden
           />
           {live ? 'Live' : 'Connecting'}
         </span>
       </div>
 
-      <div className="map-wrapper overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+      <div className="map-wrapper overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
         <HazardMapClient reports={visible} />
         <MapLegend />
       </div>

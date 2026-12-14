@@ -7,25 +7,25 @@ export function HotspotRanking({ rows }: { rows: HotspotRow[] }) {
   return (
     <ol className="space-y-2">
       {rows.map((r, i) => (
-        <li key={r.barangay_id} className="space-y-2 rounded-lg border border-zinc-800 bg-zinc-950 p-3">
+        <li key={r.barangay_id} className="space-y-2 rounded-2xl border border-line bg-surface p-3 shadow-card">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-sm text-zinc-100">
-              <span className="mr-2 font-mono text-xs text-zinc-600">{String(i + 1).padStart(2, '0')}</span>
+            <p className="text-sm font-medium text-ink">
+              <span className="mr-2 font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</span>
               {r.barangay_name}
             </p>
-            <p className="font-mono text-sm text-zinc-50">{r.total_reports}</p>
+            <p className="font-mono text-sm font-semibold text-ink">{r.total_reports}</p>
           </div>
           <div
-            className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-900"
+            className="h-1.5 w-full overflow-hidden rounded-full bg-subtle"
             role="img"
             aria-label={`${r.total_reports} reports`}
           >
             <div
-              className="h-full rounded-full bg-zinc-200"
+              className="h-full rounded-full bg-crimson"
               style={{ width: `${(r.total_reports / max) * 100}%` }}
             />
           </div>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-muted">
             {r.open_reports} open / {r.resolved_reports} resolved / {r.critical_reports} critical /
             mean resolution {formatDuration(r.mttr_hours)}
           </p>

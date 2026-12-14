@@ -21,10 +21,10 @@ export default async function AnalyticsPage({
   if (data.error) {
     return (
       <div className="space-y-2">
-        <h1 className="text-2xl font-semibold text-zinc-50">Analytics</h1>
-        <p className="text-sm text-zinc-400">
+        <h1 className="text-2xl font-extrabold text-ink">Analytics</h1>
+        <p className="text-sm text-muted">
           The analytics queries are not available. Run{' '}
-          <span className="font-mono text-zinc-200">004_analytics.sql</span> in the Supabase SQL
+          <span className="font-mono text-ink">004_analytics.sql</span> in the Supabase SQL
           Editor, then reload.
         </p>
       </div>
@@ -48,8 +48,8 @@ export default async function AnalyticsPage({
   return (
     <div className="space-y-8">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold text-zinc-50">Analytics</h1>
-        <p className="text-sm text-zinc-400">
+        <h1 className="text-2xl font-extrabold text-ink">Analytics</h1>
+        <p className="text-sm text-muted">
           Merged duplicates count once. Resolution time runs from report to Resolved.
         </p>
       </div>
@@ -58,17 +58,17 @@ export default async function AnalyticsPage({
       <KpiCards kpis={kpis} />
 
       <section className="space-y-3">
-        <h2 className="font-mono text-xs uppercase tracking-widest text-zinc-500">Barangay hotspots</h2>
+        <h2 className="font-mono text-xs uppercase tracking-widest text-muted">Barangay hotspots</h2>
         <HotspotRanking rows={hotspots} />
       </section>
 
       <div className="grid gap-8 sm:grid-cols-2">
         <section className="space-y-3">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-zinc-500">By hazard type</h2>
+          <h2 className="font-mono text-xs uppercase tracking-widest text-muted">By hazard type</h2>
           <BreakdownBars rows={categories} />
         </section>
         <section className="space-y-3">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-zinc-500">By urgency</h2>
+          <h2 className="font-mono text-xs uppercase tracking-widest text-muted">By urgency</h2>
           <BreakdownBars
             rows={urgencies.map((u) => ({
               label: u.label,
@@ -80,7 +80,7 @@ export default async function AnalyticsPage({
       </div>
 
       <section className="space-y-3">
-        <h2 className="font-mono text-xs uppercase tracking-widest text-zinc-500">Export</h2>
+        <h2 className="font-mono text-xs uppercase tracking-widest text-muted">Export</h2>
         <ExportMenu
           range={range}
           kpis={kpis}

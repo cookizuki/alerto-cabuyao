@@ -30,8 +30,8 @@ export default async function UsersPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold text-zinc-50">Users</h1>
-        <p className="text-sm text-zinc-400">
+        <h1 className="text-2xl font-extrabold text-ink">Users</h1>
+        <p className="text-sm text-muted">
           New accounts start as citizens. Promote a tanod or public safety responder here and
           assign their barangay. A responder with no barangay can act on all of them.
         </p>

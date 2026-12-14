@@ -17,8 +17,8 @@ export default async function ResponderQueuePage() {
     <div className="space-y-6">
       <QueueLiveRefresh />
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold text-zinc-50">Field queue</h1>
-        <p className="text-sm text-zinc-400">
+        <h1 className="text-2xl font-extrabold text-ink">Field queue</h1>
+        <p className="text-sm text-muted">
           Open tickets, most urgent first. Open one to verify the hazard on site or merge a duplicate.
         </p>
       </div>

@@ -3,7 +3,7 @@ import { PIPELINE, STATUS_COLOR, type ReportStatus } from '@/lib/domain/status';
 export function StatusPipeline({ status }: { status: ReportStatus }) {
   if (status === 'Duplicate / Closed') {
     return (
-      <p className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300">
+      <p className="rounded-xl border border-line bg-subtle px-3 py-2 text-sm text-ink">
         This ticket was merged into another report of the same hazard.
       </p>
     );
@@ -11,7 +11,7 @@ export function StatusPipeline({ status }: { status: ReportStatus }) {
 
   if (status === 'Rejected') {
     return (
-      <p className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300">
+      <p className="rounded-xl border border-line bg-subtle px-3 py-2 text-sm text-ink">
         This report was closed because it is not a valid hazard report.
       </p>
     );
@@ -29,20 +29,20 @@ export function StatusPipeline({ status }: { status: ReportStatus }) {
             <div className="flex items-center">
               <span
                 className={`h-3 w-3 shrink-0 rounded-full border ${
-                  reached ? 'border-transparent' : 'border-zinc-700 bg-zinc-950'
+                  reached ? 'border-transparent' : 'border-line bg-surface'
                 }`}
                 style={color ? { backgroundColor: color } : undefined}
                 aria-hidden
               />
               <span
                 className={`ml-1 h-px flex-1 ${i === PIPELINE.length - 1 ? 'opacity-0' : ''} ${
-                  i < current ? '' : 'bg-zinc-800'
+                  i < current ? '' : 'bg-line'
                 }`}
                 style={i < current ? { backgroundColor: STATUS_COLOR[PIPELINE[i + 1]] } : undefined}
                 aria-hidden
               />
             </div>
-            <p className={`text-xs leading-tight ${reached ? 'text-zinc-100' : 'text-zinc-600'}`}>
+            <p className={`text-xs leading-tight ${reached ? 'font-medium text-ink' : 'text-muted'}`}>
               {step}
             </p>
           </li>

@@ -56,7 +56,7 @@ export function HidePanel({ reportId, isHidden, hiddenReason, photosRemoved }: P
         {hiddenReason && <PanelNotice>Reason: {hiddenReason}</PanelNotice>}
         {photosRemoved && <PanelNotice>The photos were deleted and cannot be restored.</PanelNotice>}
         {error && (
-          <p role="alert" className="text-sm text-zinc-100">
+          <p role="alert" className="text-sm font-medium text-crimson">
             {error}
           </p>
         )}
@@ -64,7 +64,7 @@ export function HidePanel({ reportId, isHidden, hiddenReason, photosRemoved }: P
           type="button"
           onClick={restore}
           disabled={pending}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-zinc-700 text-sm text-zinc-100 transition hover:border-zinc-500 disabled:opacity-60"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface text-sm font-medium text-ink transition hover:border-crimson-border disabled:opacity-60"
         >
           {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
           Make visible again
@@ -79,29 +79,29 @@ export function HidePanel({ reportId, isHidden, hiddenReason, photosRemoved }: P
       description="Use this when a photo or description shows a face, a plate number, a phone number, or abusive text. The report disappears from the public map, feed, and ticket page."
     >
       <label className="block space-y-1.5">
-        <span className="text-sm text-zinc-400">Reason</span>
+        <span className="text-sm font-medium text-ink">Reason</span>
         <textarea
           rows={2}
           value={reason}
           maxLength={300}
           onChange={(e) => setReason(e.target.value)}
           placeholder="Photo shows a vehicle plate number."
-          className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-3 text-base text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
+          className="w-full rounded-xl border border-line bg-subtle px-3 py-3 text-base text-ink placeholder:text-muted focus:border-crimson focus:outline-none"
         />
       </label>
 
-      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm text-zinc-200">
+      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm text-ink">
         <input
           type="checkbox"
           checked={removePhotos}
           onChange={(e) => setRemovePhotos(e.target.checked)}
-          className="mt-0.5 h-5 w-5 accent-zinc-100"
+          className="mt-0.5 h-5 w-5 accent-crimson"
         />
         <span>Also delete the photo files permanently. This cannot be undone.</span>
       </label>
 
       {error && (
-        <p role="alert" className="text-sm text-zinc-100">
+        <p role="alert" className="text-sm font-medium text-crimson">
           {error}
         </p>
       )}
@@ -112,7 +112,7 @@ export function HidePanel({ reportId, isHidden, hiddenReason, photosRemoved }: P
             type="button"
             onClick={() => setConfirming(false)}
             disabled={pending}
-            className="h-12 rounded-lg border border-zinc-700 text-sm text-zinc-100 transition hover:border-zinc-500 disabled:opacity-60"
+            className="h-12 rounded-xl border border-line bg-surface text-sm font-medium text-ink transition hover:border-crimson-border disabled:opacity-60"
           >
             Cancel
           </button>
@@ -120,7 +120,7 @@ export function HidePanel({ reportId, isHidden, hiddenReason, photosRemoved }: P
             type="button"
             onClick={hide}
             disabled={pending}
-            className="flex h-12 items-center justify-center gap-2 rounded-lg bg-zinc-100 text-sm font-medium text-zinc-950 transition hover:bg-white disabled:opacity-60"
+            className="flex h-12 items-center justify-center gap-2 rounded-xl bg-crimson text-sm font-bold text-white transition hover:bg-crimson-dark disabled:opacity-60"
           >
             {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
             Confirm hide
@@ -131,7 +131,7 @@ export function HidePanel({ reportId, isHidden, hiddenReason, photosRemoved }: P
           type="button"
           onClick={() => setConfirming(true)}
           disabled={reason.trim().length < 5}
-          className="h-12 w-full rounded-lg border border-zinc-700 text-sm text-zinc-100 transition hover:border-zinc-500 disabled:opacity-60"
+          className="h-12 w-full rounded-xl border border-line bg-surface text-sm font-medium text-ink transition hover:border-crimson-border disabled:opacity-60"
         >
           Hide from the public
         </button>

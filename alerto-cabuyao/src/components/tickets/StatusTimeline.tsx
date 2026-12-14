@@ -12,7 +12,7 @@ export function StatusTimeline({ entries }: { entries: TimelineEntry[] }) {
   if (entries.length === 0) return null;
 
   return (
-    <ol className="space-y-4 border-l border-zinc-800 pl-5">
+    <ol className="space-y-4 border-l border-line pl-5">
       {entries.map((e) => (
         <li key={e.id} className="relative">
           <span
@@ -20,9 +20,9 @@ export function StatusTimeline({ entries }: { entries: TimelineEntry[] }) {
             style={{ backgroundColor: STATUS_COLOR[e.to_status] }}
             aria-hidden
           />
-          <p className="text-sm font-medium text-zinc-100">{e.to_status}</p>
-          {e.note && <p className="text-sm text-zinc-400">{e.note}</p>}
-          <p className="font-mono text-xs text-zinc-600">{formatDateTime(e.created_at)}</p>
+          <p className="text-sm font-medium text-ink">{e.to_status}</p>
+          {e.note && <p className="text-sm text-muted">{e.note}</p>}
+          <p className="font-mono text-xs text-muted">{formatDateTime(e.created_at)}</p>
         </li>
       ))}
     </ol>

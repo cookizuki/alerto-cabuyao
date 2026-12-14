@@ -17,10 +17,10 @@ export function KpiCards({ kpis }: { kpis: Kpis }) {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {cards.map((c) => (
-        <li key={c.label} className="space-y-1 rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-          <p className="text-xs text-zinc-500">{c.label}</p>
-          <p className="font-mono text-2xl text-zinc-50">{c.value}</p>
-          {c.note && <p className="text-xs text-zinc-600">{c.note}</p>}
+        <li key={c.label} className="space-y-1 rounded-2xl border border-line bg-surface p-4 shadow-card">
+          <p className="text-xs text-muted">{c.label}</p>
+          <p className="font-mono text-2xl font-bold text-ink">{c.value}</p>
+          {c.note && <p className="text-xs text-muted">{c.note}</p>}
         </li>
       ))}
     </ul>

@@ -31,7 +31,7 @@ export function Navbar({ authSlot }: { authSlot?: ReactNode }) {
               width={2034}
               height={582}
               priority
-              className="h-8 w-auto md:h-9"
+              className="h-8 w-auto md:h-9 dark:rounded-lg dark:bg-white/95 dark:px-1.5 dark:py-0.5"
             />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-5 md:flex">

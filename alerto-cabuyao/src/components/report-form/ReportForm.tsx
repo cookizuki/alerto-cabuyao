@@ -21,15 +21,15 @@ import { CameraCapture } from './CameraCapture';
 import { DuplicateWarning, type NearbyDuplicate } from './DuplicateWarning';
 
 const inputClass =
-  'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-base text-slate-900 placeholder:text-slate-500 focus:border-crimson focus:outline-none focus:ring-2 focus:ring-crimson/20';
+  'w-full rounded-xl border border-line bg-subtle px-3.5 text-base text-ink placeholder:text-muted focus:border-crimson focus:outline-none focus:ring-2 focus:ring-crimson/20';
 
-const labelClass = 'text-sm font-semibold text-slate-700';
-const errorClass = 'text-sm font-medium text-crimson-dark';
+const labelClass = 'text-sm font-semibold text-ink';
+const errorClass = 'text-sm font-medium text-crimson';
 
 function StepCard({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-4 rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-6">
-      <h2 className="flex items-center gap-3 text-base font-bold text-slate-900">
+      <h2 className="flex items-center gap-3 text-base font-bold text-ink">
         <span
           aria-hidden
           className="flex size-7 shrink-0 items-center justify-center rounded-full bg-crimson text-xs font-bold text-white"
@@ -217,13 +217,13 @@ export function ReportForm({ userId, barangays }: Props) {
   if (ticketCode) {
     return (
       <div className="space-y-5 rounded-3xl border border-line bg-surface p-6 text-center shadow-card sm:p-8">
-        <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-50">
-          <CheckCircle2 className="size-8 text-emerald-600" aria-hidden />
+        <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-500/15">
+          <CheckCircle2 className="size-8 text-emerald-600 dark:text-emerald-400" aria-hidden />
         </span>
         <div className="space-y-1">
-          <h2 className="text-xl font-extrabold text-slate-900">Report received</h2>
-          <p className="text-sm text-slate-600">
-            Your ticket number is <span className="font-mono font-bold text-slate-900">{ticketCode}</span>.
+          <h2 className="text-xl font-extrabold text-ink">Report received</h2>
+          <p className="text-sm text-muted">
+            Your ticket number is <span className="font-mono font-bold text-ink">{ticketCode}</span>.
             A responder will verify it on site, then the city engineering office schedules a crew.
           </p>
         </div>
@@ -278,7 +278,7 @@ export function ReportForm({ userId, barangays }: Props) {
           {geo.status === 'locating' ? 'Finding your location' : 'Use my current location'}
         </button>
 
-        <p className="text-sm text-slate-600" aria-live="polite">
+        <p className="text-sm text-muted" aria-live="polite">
           {geo.status === 'denied' &&
             'Location permission is off. Tap the map to place the pin instead.'}
           {geo.status === 'unavailable' &&
@@ -321,7 +321,7 @@ export function ReportForm({ userId, barangays }: Props) {
               </option>
             ))}
           </select>
-          {detected && <p className="text-xs text-slate-600">Nearest to the pin: {detected}</p>}
+          {detected && <p className="text-xs text-muted">Nearest to the pin: {detected}</p>}
           {errors.barangayId && <p role="alert" className={errorClass}>Choose a barangay.</p>}
         </div>
 
@@ -358,8 +358,8 @@ export function ReportForm({ userId, barangays }: Props) {
                 )}
               >
                 <Image src={image} alt="" width={96} height={96} className="size-10 object-contain" />
-                <span className="text-sm font-bold text-slate-900">{value}</span>
-                <span className="text-xs text-slate-600">{hint}</span>
+                <span className="text-sm font-bold text-ink">{value}</span>
+                <span className="text-xs text-muted">{hint}</span>
               </button>
             );
           })}
@@ -384,11 +384,11 @@ export function ReportForm({ userId, barangays }: Props) {
                   selected ? tint : 'border-line bg-surface hover:bg-subtle'
                 )}
               >
-                <span className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <span className="flex items-center gap-2 text-sm font-bold text-ink">
                   <span className={cn('size-2.5 rounded-full', dot)} aria-hidden />
                   {value}
                 </span>
-                <span className="text-xs text-slate-600">{hint}</span>
+                <span className="text-xs text-muted">{hint}</span>
               </button>
             );
           })}
@@ -443,7 +443,7 @@ export function ReportForm({ userId, barangays }: Props) {
           className={cn(
             'flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl text-base font-bold transition-colors',
             blocked && !busy
-              ? 'cursor-not-allowed bg-slate-200 text-slate-500'
+              ? 'cursor-not-allowed bg-subtle text-muted'
               : 'bg-crimson text-white shadow-sm hover:bg-crimson-dark',
             busy && 'opacity-80'
           )}
@@ -452,7 +452,7 @@ export function ReportForm({ userId, barangays }: Props) {
           {buttonLabel}
         </button>
         {!ready && !busy && (
-          <p className="text-center text-sm text-slate-600">Still needed: {missing.join(', ')}.</p>
+          <p className="text-center text-sm text-muted">Still needed: {missing.join(', ')}.</p>
         )}
       </div>
     </form>

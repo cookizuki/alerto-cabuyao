@@ -96,7 +96,7 @@ export function ExportMenu({ range, kpis, hotspots, categories, urgencies }: Pro
   }
 
   const buttonClass =
-    'flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-zinc-700 text-sm text-zinc-100 transition hover:border-zinc-500 disabled:opacity-60';
+    'flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-surface text-sm font-medium text-ink transition hover:border-crimson-border disabled:opacity-60';
 
   return (
     <div className="space-y-2">
@@ -111,7 +111,7 @@ export function ExportMenu({ range, kpis, hotspots, categories, urgencies }: Pro
         </button>
       </div>
       {error && (
-        <p role="alert" className="text-sm text-zinc-100">
+        <p role="alert" className="text-sm font-medium text-crimson">
           {error}
         </p>
       )}
