@@ -14,6 +14,7 @@ import { CategoryGrid } from "./CategoryGrid";
 import { cn } from "@/lib/cn";
 
 const STATUS_FILTERS: ReadonlyArray<ReportStatus | "all"> = ["all", ...PIPELINE];
+const PAGE_SIZE = 12;
 
 export function HomeFeed({
   initialReports,
@@ -30,6 +31,7 @@ export function HomeFeed({
   const [barangay, setBarangay] = useState("all");
   const [urgency, setUrgency] = useState<Urgency | "all">("all");
   const [search, setSearch] = useState("");
+  const [limit, setLimit] = useState(PAGE_SIZE);
 
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -62,7 +64,11 @@ export function HomeFeed({
     setBarangay("all");
     setUrgency("all");
     setSearch("");
+    setLimit(PAGE_SIZE);
   }
+
+  const displayed = useMemo(() => visible.slice(0, limit), [visible, limit]);
+  const hasMore = visible.length > displayed.length;
 
   async function toggleConfirm(id: string) {
     if (!userId) {
@@ -203,11 +209,20 @@ export function HomeFeed({
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {visible.map((report) => (
-              <ReportCard key={report.id} report={report} onToggleConfirm={toggleConfirm} />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {displayed.map((report) => (
+                <ReportCard key={report.id} report={report} onToggleConfirm={toggleConfirm} />
+              ))}
+            </div>
+            {hasMore && (
+              <div className="flex justify-center pt-2">
+                <Button variant="soft" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
+                  Show more reports ({visible.length - displayed.length} remaining)
+                </Button>
+              </div>
+            )}
+          </>
         )}
       </section>
     </div>

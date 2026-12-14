@@ -12,7 +12,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/hotlines", label: "City hotlines" },
     ],
   },
-  {
+  {/*  */
     title: "Get involved",
     links: [
       { href: "/report/new", label: "Submit a report" },

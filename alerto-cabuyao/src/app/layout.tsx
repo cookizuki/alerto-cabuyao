@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { EmergencyBanner } from "@/components/layout/EmergencyBanner";
@@ -63,7 +63,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ToastProvider>
           <div className="sticky top-0 z-50">
             <EmergencyBanner />
-            <Navbar authSlot={<NavbarAuth />} />
+            <Navbar
+              authSlot={
+                <Suspense fallback={<div className="h-11 w-24 shrink-0" aria-hidden />}>
+                  <NavbarAuth />
+                </Suspense>
+              }
+            />
           </div>
           <main className="w-full flex-1 px-4 pb-10 pt-5 md:px-8 md:pb-12 md:pt-8 lg:px-12">
             {children}

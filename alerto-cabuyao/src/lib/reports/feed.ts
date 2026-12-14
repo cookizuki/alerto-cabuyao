@@ -14,7 +14,7 @@ export async function fetchFeed(
   userId: string | null,
   limit = 100
 ): Promise<HazardReport[]> {
-  const [{ data: rows }, { data: barangays }] = await Promise.all([
+  const [{ data: rows }, { data: barangays }, mineRes] = await Promise.all([
     supabase
       .from('hazard_reports')
       .select(FEED_COLUMNS)
@@ -23,6 +23,9 @@ export async function fetchFeed(
       .order('created_at', { ascending: false })
       .limit(limit),
     supabase.from('barangays').select('id, name'),
+    userId
+      ? supabase.from('report_confirmations').select('report_id').eq('user_id', userId)
+      : Promise.resolve({ data: null }),
   ]);
 
   const list = rows ?? [];
@@ -39,15 +42,7 @@ export async function fetchFeed(
     (countsRes.data ?? []).map((c) => [c.report_id as string, Number(c.confirm_count ?? 0)])
   );
 
-  let mine = new Set<string>();
-  if (userId) {
-    const mineRes = await supabase
-      .from('report_confirmations')
-      .select('report_id')
-      .eq('user_id', userId)
-      .in('report_id', ids);
-    mine = new Set((mineRes.data ?? []).map((m) => m.report_id));
-  }
+  const mine = new Set((mineRes.data ?? []).map((m) => m.report_id));
 
   return list.map((r) =>
     toFeedReport(r, names.get(r.barangay_id) ?? 'Cabuyao', counts.get(r.id) ?? 0, mine.has(r.id))
