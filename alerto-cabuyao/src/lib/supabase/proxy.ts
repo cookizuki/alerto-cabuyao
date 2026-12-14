@@ -36,31 +36,34 @@ export async function updateSession(request: NextRequest) {
     return redirect;
   };
 
-  const { data: { user } } = await supabase.auth.getUser();
+  // getClaims() verifies the JWT locally instead of making a remote Auth API
+  // round-trip on every navigation. Protected layouts still verify via requireRole().
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims?.sub ?? null;
+
   const { pathname } = request.nextUrl;
   const rule = matchRule(pathname);
   const isAuthPage = AUTH_PAGES.includes(pathname);
 
   if (!rule && !isAuthPage) return response;
 
-  if (!user) {
+  if (!userId) {
     if (rule) return redirectTo('/login', { next: pathname });
     return response;
   }
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('role, is_active')
-    .eq('id', user.id)
-    .single();
+  // Only auth pages (/login, /register) need a profile lookup here to redirect
+  // already-signed-in users; protected routes verify role & status in requireRole().
+  if (isAuthPage) {
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role, is_active')
+      .eq('id', userId)
+      .single();
 
-  if (!profile || !profile.is_active) {
-    if (isAuthPage) return response;
-    return redirectTo('/login', { error: 'inactive' });
+    if (!profile || !profile.is_active) return response;
+    return redirectTo(homeForRole(profile.role));
   }
-
-  if (isAuthPage) return redirectTo(homeForRole(profile.role));
-  if (rule && !rule.roles.includes(profile.role)) return redirectTo('/unauthorized');
 
   return response;
 }
